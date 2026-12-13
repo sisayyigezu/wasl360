@@ -21,6 +21,7 @@ The public experience is organized around four connected sections:
 - Next.js
 - TypeScript
 - Tailwind CSS
+- Supabase SSR clients and PostgreSQL migrations
 
 ## Local Development
 
@@ -45,6 +46,26 @@ The public foundation is available in English at `/` and Arabic at `/ar`.
 The four section routes are `/shop-explore`, `/learn-share`,
 `/culture-community` and `/build-collaborate`.
 
+### Supabase configuration
+
+Supabase is prepared but not connected to a project in this repository yet.
+Copy `.env.example` to `.env.local` and add the project URL and publishable
+key from the Supabase project Connect dialog:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Only `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` belong in the local browser-safe
+configuration. Never add a service-role key to `.env.local`, browser code or
+the repository. After linking the Supabase CLI to the intended project, apply
+the reproducible migration with `npx supabase db push`.
+
+The migration in `supabase/migrations/0001_initial_schema.sql` creates private
+profile, category and interest tables with Row Level Security. It has not been
+applied to an external project yet.
+
 ## Quality Checks
 
 ```bash
@@ -58,9 +79,9 @@ npm run build
 
 Under active development.
 
-The current release establishes the responsive, localized public foundation
-and honest account placeholders. Authentication, persistent submissions,
-verified regional content, opportunity intelligence and outcome tracking are
-not yet connected.
+The current release establishes the responsive, localized public foundation,
+Supabase client boundary, safe environment validation and an unapplied account
+schema. Authentication, persistent submissions, verified regional content,
+opportunity intelligence and outcome tracking are not yet connected.
 
 
