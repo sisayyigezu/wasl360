@@ -1322,6 +1322,15 @@ a {
   border: 1px solid var(--border);
 }
 
+.workspace-pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.6rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
 .workspace-record-list {
   display: grid;
   gap: 1px;
@@ -1974,6 +1983,7 @@ a {
   }
 
   .workspace-opportunity-grid,
+  .workspace-pattern-grid,
   .workspace-record-row {
     grid-template-columns: 1fr;
   }

@@ -106,6 +106,7 @@ function emptyWorkspace(configured: boolean): WorkspaceData {
     interests: [],
     saved: [],
     recommendations: [],
+    demandSummary: [],
     demands: [],
     connections: [],
     outcomes: [],
@@ -264,9 +265,12 @@ export async function getPublicDemandSummary(): Promise<{
 function recommendationReason(
   opportunity: PublicOpportunity,
   interests: string[],
+  topics: string[] = [],
 ): string {
   const normalizedText = `${opportunity.title} ${opportunity.summary}`.toLowerCase();
-  const matchedInterest = interests.find((interest) => normalizedText.includes(interest));
+  const matchedInterest = interests.find(
+    (interest) => topics.includes(interest) || normalizedText.includes(interest),
+  );
 
   return matchedInterest
     ? `Matches your interest in ${matchedInterest}.`
@@ -276,7 +280,7 @@ function recommendationReason(
 async function getRecommendations(
   supabase: Awaited<ReturnType<typeof createClient>>,
   interests: string[],
-): Promise<PublicOpportunity[]> {
+): Promise<Array<PublicOpportunity & { reason: string }>> {
   const { data, error } = await supabase
     .from("opportunities")
     .select(publicOpportunityColumns)
@@ -293,19 +297,36 @@ async function getRecommendations(
     .map((row) => parseOpportunity(row))
     .filter((row): row is PublicOpportunity => row !== null);
   const normalizedInterests = interests.map((interest) => interest.toLowerCase());
+  const topicByOpportunity = new Map<string, string[]>();
+
+  if (opportunities.length > 0) {
+    const { data: topicRows } = await supabase
+      .from("opportunity_topics")
+      .select("opportunity_id, topic_slug")
+      .in(
+        "opportunity_id",
+        opportunities.map((opportunity) => opportunity.id),
+      );
+    ((topicRows ?? []) as Array<{ opportunity_id: string; topic_slug: string }>).forEach((row) => {
+      const current = topicByOpportunity.get(row.opportunity_id) ?? [];
+      current.push(row.topic_slug);
+      topicByOpportunity.set(row.opportunity_id, current);
+    });
+  }
 
   return opportunities
     .map((opportunity) => {
       const text = `${opportunity.title} ${opportunity.summary}`.toLowerCase();
+      const topics = topicByOpportunity.get(opportunity.id) ?? [];
       const score = normalizedInterests.reduce(
-        (total, interest) => total + (text.includes(interest) ? 2 : 0),
+        (total, interest) => total + (topics.includes(interest) ? 4 : text.includes(interest) ? 2 : 0),
         0,
       );
 
       return {
         opportunity,
         score,
-        reason: recommendationReason(opportunity, normalizedInterests),
+        reason: recommendationReason(opportunity, normalizedInterests, topics),
       };
     })
     .sort(
@@ -331,7 +352,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
     }
 
     const userId = userData.user.id;
-    const [profileResult, categoryResult, interestResult, savedResult, demandResult, connectionResult, outcomeResult] =
+    const [profileResult, categoryResult, interestResult, savedResult, demandSummaryResult, demandResult, connectionResult, outcomeResult] =
       await Promise.all([
         supabase
           .from("profiles")
@@ -350,6 +371,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
           .from("saved_opportunities")
           .select("opportunity_id")
           .eq("user_id", userId),
+        supabase.rpc("get_public_demand_summary"),
         supabase
           .from("demand_signals")
           .select("id, section_slug, signal_kind, title, body, consent_to_contact, status, created_at")
@@ -371,6 +393,23 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
     const interests = ((interestResult.data ?? []) as Array<{ interest_slug: string }>).map(
       (row) => row.interest_slug,
     );
+    const demandSummary = ((demandSummaryResult.data ?? []) as Array<{
+      section_slug: string;
+      signal_kind: string;
+      signal_count: number;
+    }>)
+      .filter(
+        (row) =>
+          isSectionId(row.section_slug) &&
+          signalKinds.includes(row.signal_kind as SignalKind),
+      )
+      .map(
+        (row): DemandSummary => ({
+          sectionSlug: row.section_slug as SectionId,
+          signalKind: row.signal_kind as SignalKind,
+          count: Number(row.signal_count),
+        }),
+      );
     const savedIds = ((savedResult.data ?? []) as Array<{ opportunity_id: string }>).map(
       (row) => row.opportunity_id,
     );
@@ -461,6 +500,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
       !categoryResult.error &&
       !interestResult.error &&
       !savedResult.error &&
+      !demandSummaryResult.error &&
       !demandResult.error &&
       !connectionResult.error &&
       !outcomeResult.error;
@@ -477,10 +517,8 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
       ),
       interests,
       saved,
-      recommendations: (await getRecommendations(supabase, interests)).map((item) => ({
-        ...item,
-        reason: recommendationReason(item, interests),
-      })),
+      recommendations: await getRecommendations(supabase, interests),
+      demandSummary,
       demands,
       connections,
       outcomes,

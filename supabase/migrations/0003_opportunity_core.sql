@@ -206,6 +206,7 @@ as $$
   from public.demand_signals as ds
   where ds.status = 'published'
   group by ds.section_slug, ds.signal_kind
+  having count(*) >= 3
   order by ds.section_slug, ds.signal_kind;
 $$;
 

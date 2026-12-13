@@ -193,7 +193,7 @@ export async function submitDemandSignal(
   });
 
   if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidateOpportunityPaths(section);
@@ -218,7 +218,7 @@ export async function saveOpportunity(
   });
 
   if (error && error.code !== "23505") {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/workspace");
@@ -245,7 +245,7 @@ export async function removeSavedOpportunity(
     .eq("opportunity_id", opportunityId);
 
   if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/workspace");
@@ -288,7 +288,7 @@ export async function requestConnection(
   });
 
   if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/workspace");
@@ -312,13 +312,15 @@ export async function respondToConnection(
   const context = await getAuthContext(localeValue);
   if ("error" in context) return { error: context.error };
 
-  const { error } = await context.supabase
+  const { data: updatedConnection, error } = await context.supabase
     .from("connections")
     .update({ status })
-    .eq("id", connectionId);
+    .eq("id", connectionId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+  if (error || !updatedConnection) {
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/workspace");
@@ -411,10 +413,15 @@ export async function updateOutcome(
       : status === "disputed"
         ? { status, completion_notes: completionNotes || null }
         : { status, completion_notes: completionNotes || null };
-  const { error } = await context.supabase.from("outcomes").update(update).eq("id", outcomeId);
+  const { data: updatedOutcome, error } = await context.supabase
+    .from("outcomes")
+    .update(update)
+    .eq("id", outcomeId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+  if (error || !updatedOutcome) {
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/workspace");
@@ -449,7 +456,7 @@ export async function moderateOpportunity(
     return { error: copy.status.moderatorRequired };
   }
 
-  const { error } = await context.supabase
+  const { data: updatedOpportunity, error } = await context.supabase
     .from("opportunities")
     .update({
       status,
@@ -458,10 +465,12 @@ export async function moderateOpportunity(
       verified_at: status === "published" ? new Date().toISOString() : null,
       verified_by: status === "published" ? context.user.id : null,
     })
-    .eq("id", opportunityId);
+    .eq("id", opportunityId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+  if (error || !updatedOpportunity) {
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/moderation");
@@ -492,13 +501,15 @@ export async function moderateDemandSignal(
     return { error: copy.status.moderatorRequired };
   }
 
-  const { error } = await context.supabase
+  const { data: updatedSignal, error } = await context.supabase
     .from("demand_signals")
     .update({ status })
-    .eq("id", signalId);
+    .eq("id", signalId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
-    return { error: error.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
+  if (error || !updatedSignal) {
+    return { error: error?.code === "42P01" ? actionError(localeValue, "migration") : copy.status.generic };
   }
 
   revalidatePath("/moderation");

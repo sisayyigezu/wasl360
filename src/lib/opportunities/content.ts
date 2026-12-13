@@ -52,11 +52,14 @@ export type OpportunityCopy = {
     demands: string;
     connections: string;
     outcomes: string;
+    sharedPatterns: string;
     noSaved: string;
     noRecommendations: string;
     noDemands: string;
     noConnections: string;
     noOutcomes: string;
+    noSharedPatterns: string;
+    sharedCount: string;
     status: string;
     submitted: string;
     requested: string;
@@ -145,11 +148,14 @@ const english: OpportunityCopy = {
     demands: "Your submissions",
     connections: "Your connections",
     outcomes: "Outcome tracking",
+    sharedPatterns: "Shared demand patterns",
     noSaved: "You have not saved a verified opportunity yet.",
     noRecommendations: "Complete your profile or return when more verified records are available.",
     noDemands: "Your submitted needs, offers and experiences will appear here.",
     noConnections: "Connection requests and responses will appear here.",
     noOutcomes: "Confirmed outcomes begin after an accepted connection has a bounded next step.",
+    noSharedPatterns: "No recurring published signal has reached the privacy threshold yet.",
+    sharedCount: "published signals",
     status: "Status",
     submitted: "Submitted",
     requested: "Requested",
@@ -259,11 +265,14 @@ const arabic: OpportunityCopy = {
     demands: "مشاركاتك",
     connections: "اتصالاتك",
     outcomes: "تتبع النتائج",
+    sharedPatterns: "أنماط الاهتمام المشتركة",
     noSaved: "لم تحفظ فرصة موثقة بعد.",
     noRecommendations: "أكمل ملفك الشخصي أو عد عندما تتوفر سجلات موثقة أخرى.",
     noDemands: "ستظهر حاجاتك وعروضك وتجاربك المرسلة هنا.",
     noConnections: "ستظهر طلبات التواصل والردود هنا.",
     noOutcomes: "تبدأ النتائج المؤكدة بعد قبول التواصل وتحديد خطوة تالية واضحة.",
+    noSharedPatterns: "لم تصل أي إشارة منشورة متكررة إلى حد الخصوصية بعد.",
+    sharedCount: "إشارات منشورة",
     status: "الحالة",
     submitted: "تم الإرسال",
     requested: "تم الطلب",

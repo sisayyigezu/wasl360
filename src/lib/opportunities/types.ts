@@ -113,6 +113,7 @@ export type WorkspaceData = {
   interests: string[];
   saved: WorkspaceOpportunity[];
   recommendations: Array<WorkspaceOpportunity & { reason: string }>;
+  demandSummary: DemandSummary[];
   demands: WorkspaceDemand[];
   connections: WorkspaceConnection[];
   outcomes: WorkspaceOutcome[];

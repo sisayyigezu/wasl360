@@ -15,7 +15,7 @@ import {
 } from "@/lib/auth/constants";
 import { getOpportunityCopy } from "@/lib/opportunities/content";
 import type { WorkspaceData } from "@/lib/opportunities/types";
-import { localizedPath, type Locale } from "@/lib/content";
+import { getSectionContent, localizedPath, type Locale } from "@/lib/content";
 
 function WorkspaceEmpty({ children }: { children: string }) {
   return <p className="workspace-empty">{children}</p>;
@@ -139,6 +139,26 @@ export function WorkspaceDashboard({
                   <p>{demand.body}</p>
                 </div>
                 <span className="workspace-status">{copy.workspace.status}: {demand.status.replace("_", " ")}</span>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="workspace-section" aria-labelledby="workspace-patterns-title">
+        <div className="workspace-section-heading">
+          <p className="panel-label">{copy.workspace.sharedPatterns}</p>
+          <h2 id="workspace-patterns-title">{copy.workspace.sharedPatterns}</h2>
+        </div>
+        {data.demandSummary.length === 0 ? (
+          <WorkspaceEmpty>{copy.workspace.noSharedPatterns}</WorkspaceEmpty>
+        ) : (
+          <div className="workspace-pattern-grid">
+            {data.demandSummary.map((summary) => (
+              <article className="workspace-panel" key={`${summary.sectionSlug}-${summary.signalKind}`}>
+                <p className="panel-label">{getSectionContent(locale, summary.sectionSlug).title}</p>
+                <h2>{copy.labels.signalKinds[summary.signalKind]}</h2>
+                <p>{summary.count} {copy.workspace.sharedCount}</p>
               </article>
             ))}
           </div>
