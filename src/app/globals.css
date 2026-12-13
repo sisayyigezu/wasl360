@@ -1053,6 +1053,219 @@ a {
   margin-top: 2.5rem;
 }
 
+.account-page-stack {
+  gap: 1.25rem;
+}
+
+.account-alert,
+.account-message,
+.account-error {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.account-alert {
+  border-left: 3px solid var(--burgundy);
+  background: rgba(120, 63, 59, 0.09);
+  color: var(--burgundy);
+}
+
+.account-message {
+  border-left: 3px solid var(--palm);
+  background: rgba(38, 61, 50, 0.08);
+  color: var(--palm);
+}
+
+.account-error {
+  border-left: 3px solid var(--burgundy);
+  background: rgba(120, 63, 59, 0.09);
+  color: var(--burgundy);
+}
+
+.account-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.form-field,
+.form-fieldset {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--palm);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(38, 61, 50, 0.28);
+  border-radius: 0;
+  background: rgba(248, 245, 239, 0.72);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.form-field input:not([type="checkbox"]):not([type="radio"]):focus,
+.form-field textarea:focus {
+  border-color: var(--palm);
+  outline: 2px solid rgba(38, 61, 50, 0.2);
+  outline-offset: 2px;
+}
+
+.form-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-hint {
+  color: var(--olive);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.choice-grid-inline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(38, 61, 50, 0.2);
+  background: rgba(248, 245, 239, 0.45);
+  color: var(--olive);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--palm);
+  background: var(--palm);
+  color: var(--ivory);
+}
+
+.choice-card input {
+  accent-color: var(--burgundy);
+  flex: 0 0 auto;
+}
+
+.choice-card:has(input:checked) input {
+  accent-color: var(--gold);
+}
+
+.form-submit {
+  width: fit-content;
+  margin-top: 0.35rem;
+}
+
+.form-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+  transform: none;
+}
+
+.account-switch {
+  margin-top: 1.65rem;
+  color: var(--olive);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.account-switch a {
+  color: var(--burgundy);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-email-note {
+  color: var(--olive);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.account-signout-form .text-link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.workspace-card {
+  width: min(100%, 980px);
+  padding: clamp(2rem, 6vw, 4.8rem);
+  background: var(--sandstone);
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 3rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.workspace-panel {
+  min-height: 150px;
+  padding: 1.25rem;
+  background: var(--ivory);
+}
+
+.workspace-panel h2 {
+  margin-top: 2.4rem;
+  color: var(--palm);
+  font-family: var(--display-font);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.workspace-panel > p:last-child {
+  margin-top: 0.7rem;
+  color: var(--olive);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.panel-label {
+  color: var(--burgundy);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.workspace-actions {
+  margin-top: 2.5rem;
+}
+
 [dir="rtl"] .hero-art-caption,
 [dir="rtl"] .hero-art-stamp {
   right: auto;
@@ -1299,6 +1512,19 @@ a {
   .footer-bottom {
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .workspace-heading {
+    flex-direction: column;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-grid,
+  .choice-grid-inline {
+    grid-template-columns: 1fr;
   }
 }
 

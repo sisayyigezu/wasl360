@@ -58,7 +58,7 @@ export function SiteHeader({ locale, activeSection }: SiteHeaderProps) {
           <Link className="language-link" href={alternateHref} lang={alternateLocale}>
             {copy.nav.language}
           </Link>
-          <Link className="header-account-link" href="/sign-in">
+          <Link className="header-account-link" href={localizedPath(locale, "/sign-in")}>
             {copy.nav.signIn}
             <span aria-hidden="true">↗</span>
           </Link>
@@ -88,7 +88,7 @@ export function SiteHeader({ locale, activeSection }: SiteHeaderProps) {
               <Link className="mobile-nav-link" href={alternateHref} lang={alternateLocale}>
                 {copy.nav.language}
               </Link>
-              <Link className="mobile-account-link" href="/sign-in">
+              <Link className="mobile-account-link" href={localizedPath(locale, "/sign-in")}>
                 {copy.nav.signIn}
                 <span aria-hidden="true">↗</span>
               </Link>

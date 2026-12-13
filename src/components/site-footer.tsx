@@ -30,8 +30,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
           <div>
             <p className="footer-label">{copy.footer.account}</p>
-            <Link href="/sign-in">{copy.nav.signIn}</Link>
-            <Link href="/create-account">{copy.invitation.primaryAction}</Link>
+            <Link href={localizedPath(locale, "/sign-in")}>{copy.nav.signIn}</Link>
+            <Link href={localizedPath(locale, "/create-account")}>{copy.invitation.primaryAction}</Link>
           </div>
         </div>
       </div>

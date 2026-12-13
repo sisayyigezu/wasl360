@@ -124,7 +124,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="invitation-side">
               <p>{copy.invitation.body}</p>
               <div className="invitation-actions">
-                <Link className="button button-dark" href="/create-account">
+                <Link className="button button-dark" href={localizedPath(locale, "/create-account")}>
                   {copy.invitation.primaryAction}
                   <ArrowIcon direction="right" />
                 </Link>
