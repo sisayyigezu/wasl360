@@ -8,6 +8,8 @@ import {
   type SectionId,
 } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return sectionIds.map((section) => ({ section }));
 }

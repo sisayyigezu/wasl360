@@ -7,9 +7,12 @@ import {
   type SectionContent,
 } from "@/lib/content";
 import { ArrowIcon, SectionIcon } from "@/components/section-icon";
+import { OpportunityFeed } from "@/components/opportunity-feed";
 import { PublicShell } from "@/components/public-shell";
+import { SubmissionForm } from "@/components/submission-form";
+import { getPublishedOpportunities } from "@/lib/opportunities/data";
 
-export function PublicSectionPage({
+export async function PublicSectionPage({
   locale,
   section,
 }: {
@@ -18,6 +21,7 @@ export function PublicSectionPage({
 }) {
   const copy = getHomeCopy(locale);
   const alternateSectionId = section.id === "shop-explore" ? "learn-share" : "shop-explore";
+  const opportunityFeed = await getPublishedOpportunities(section.id);
 
   return (
     <PublicShell activeSection={section.id} locale={locale}>
@@ -95,6 +99,42 @@ export function PublicSectionPage({
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <OpportunityFeed data={opportunityFeed} locale={locale} section={section.id} />
+
+        <section className="submission-block section-block" aria-label={section.englishTitle}>
+          <div className="section-heading-row section-heading-row-tight">
+            <div>
+              <p className="eyebrow eyebrow-dark">
+                {locale === "ar" ? "مشاركة قابلة للمراجعة" : "A reviewable contribution"}
+              </p>
+              <h2 className="display-title section-title">
+                {locale === "ar"
+                  ? "حوّل الاهتمام إلى إشارة يمكن استخدامها."
+                  : "Turn interest into a signal someone can use."}
+              </h2>
+            </div>
+            <p className="section-lede">
+              {locale === "ar"
+                ? "تحتاج المشاركة إلى حساب، وتبقى منفصلة عن السجلات الموثقة حتى يراجعها مشرف مخوّل."
+                : "Sharing requires an account, and remains separate from verified records until an authorized moderator reviews it."}
+            </p>
+          </div>
+          <div className="submission-grid">
+            <SubmissionForm
+              configured={opportunityFeed.configured && opportunityFeed.ready}
+              locale={locale}
+              mode="signal"
+              section={section.id}
+            />
+            <SubmissionForm
+              configured={opportunityFeed.configured && opportunityFeed.ready}
+              locale={locale}
+              mode="opportunity"
+              section={section.id}
+            />
           </div>
         </section>
 

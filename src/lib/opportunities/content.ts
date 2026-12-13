@@ -1,0 +1,348 @@
+import type { Locale, SectionId } from "@/lib/content";
+import type {
+  ConnectionStatus,
+  OpportunityKind,
+  OutcomeStatus,
+  SignalKind,
+} from "@/lib/opportunities/types";
+
+export type OpportunityCopy = {
+  feed: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    empty: string;
+    notConfigured: string;
+    migrationMissing: string;
+    verified: string;
+    source: string;
+    location: string;
+    deadline: string;
+    save: string;
+    saved: string;
+    remove: string;
+    connect: string;
+    signIn: string;
+    signInToAct: string;
+    requestSent: string;
+  };
+  submission: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    kind: string;
+    signalKind: string;
+    titleLabel: string;
+    summary: string;
+    body: string;
+    topics: string;
+    sourceUrl: string;
+    sourceLabel: string;
+    consent: string;
+    submitOpportunity: string;
+    submitSignal: string;
+    pending: string;
+    submitted: string;
+    signIn: string;
+    note: string;
+  };
+  workspace: {
+    saved: string;
+    recommendations: string;
+    demands: string;
+    connections: string;
+    outcomes: string;
+    noSaved: string;
+    noRecommendations: string;
+    noDemands: string;
+    noConnections: string;
+    noOutcomes: string;
+    status: string;
+    submitted: string;
+    requested: string;
+    respond: string;
+    accept: string;
+    decline: string;
+    cancel: string;
+    proposeOutcome: string;
+    start: string;
+    awaitConfirmation: string;
+    confirm: string;
+    dispute: string;
+    outcomeSummary: string;
+    completionNotes: string;
+    reason: string;
+  };
+  status: {
+    notConfigured: string;
+    signInRequired: string;
+    migrationMissing: string;
+    invalid: string;
+    generic: string;
+    saved: string;
+    removed: string;
+    connectionSent: string;
+    connectionUpdated: string;
+    outcomeUpdated: string;
+    submitted: string;
+    moderatorRequired: string;
+    published: string;
+    archived: string;
+  };
+  labels: {
+    opportunityKinds: Record<OpportunityKind, string>;
+    signalKinds: Record<SignalKind, string>;
+    connectionStatuses: Record<ConnectionStatus, string>;
+    outcomeStatuses: Record<OutcomeStatus, string>;
+  };
+};
+
+const english: OpportunityCopy = {
+  feed: {
+    eyebrow: "Verified opportunity intelligence",
+    title: "Useful records, with their source in view.",
+    description:
+      "Browse published opportunities and resources that have a clear owner, source and verification trail.",
+    empty: "No verified opportunities are published for this path yet.",
+    notConfigured: "Connect Supabase to load verified opportunities from the shared database.",
+    migrationMissing: "The opportunity migration is not available yet. Apply the database migrations before browsing live records.",
+    verified: "Verified",
+    source: "Source",
+    location: "Location",
+    deadline: "Deadline",
+    save: "Save",
+    saved: "Saved",
+    remove: "Remove save",
+    connect: "Request a connection",
+    signIn: "Sign in to save or connect",
+    signInToAct: "Sign in to take this next step.",
+    requestSent: "Connection requested.",
+  },
+  submission: {
+    eyebrow: "Leave a useful trace",
+    title: "Share a real need, offer or experience.",
+    description:
+      "Submissions stay pending until an authorized moderator reviews the context and source. Nothing is presented as verified automatically.",
+    kind: "Record type",
+    signalKind: "What are you sharing?",
+    titleLabel: "Short title",
+    summary: "Summary",
+    body: "Details",
+    topics: "Topics",
+    sourceUrl: "Source URL (optional)",
+    sourceLabel: "Source name (optional)",
+    consent: "I consent to a relevant person contacting me about this submission.",
+    submitOpportunity: "Submit an opportunity",
+    submitSignal: "Share a signal",
+    pending: "Submitting…",
+    submitted: "Submitted for review.",
+    signIn: "Sign in to share",
+    note: "Use your own words. Add a public source when one exists; moderators will verify it before publication.",
+  },
+  workspace: {
+    saved: "Saved opportunities",
+    recommendations: "Grounded recommendations",
+    demands: "Your submissions",
+    connections: "Your connections",
+    outcomes: "Outcome tracking",
+    noSaved: "You have not saved a verified opportunity yet.",
+    noRecommendations: "Complete your profile or return when more verified records are available.",
+    noDemands: "Your submitted needs, offers and experiences will appear here.",
+    noConnections: "Connection requests and responses will appear here.",
+    noOutcomes: "Confirmed outcomes begin after an accepted connection has a bounded next step.",
+    status: "Status",
+    submitted: "Submitted",
+    requested: "Requested",
+    respond: "Respond",
+    accept: "Accept",
+    decline: "Decline",
+    cancel: "Cancel",
+    proposeOutcome: "Propose an outcome",
+    start: "Mark in progress",
+    awaitConfirmation: "Ask for confirmation",
+    confirm: "Confirm outcome",
+    dispute: "Dispute outcome",
+    outcomeSummary: "What should happen",
+    completionNotes: "Completion notes",
+    reason: "Why this is here",
+  },
+  status: {
+    notConfigured: "Connect Supabase before using this workspace action.",
+    signInRequired: "Sign in to use this action.",
+    migrationMissing: "The shared opportunity schema is not available yet. Apply the migrations, then try again.",
+    invalid: "Check the highlighted information and try again.",
+    generic: "That request could not be completed. Please try again.",
+    saved: "Saved to your workspace.",
+    removed: "Removed from your workspace.",
+    connectionSent: "Connection request sent.",
+    connectionUpdated: "Connection status updated.",
+    outcomeUpdated: "Outcome status updated.",
+    submitted: "Submitted for review.",
+    moderatorRequired: "Only an authorized moderator can perform that action.",
+    published: "Published after verification.",
+    archived: "Archived.",
+  },
+  labels: {
+    opportunityKinds: {
+      listing: "Listing",
+      resource: "Resource",
+      activity: "Activity",
+      collaboration: "Collaboration",
+    },
+    signalKinds: {
+      interest: "Interest",
+      need: "Need",
+      offer: "Offer",
+      experience: "Experience",
+      feedback: "Feedback",
+    },
+    connectionStatuses: {
+      pending: "Pending",
+      accepted: "Accepted",
+      declined: "Declined",
+      cancelled: "Cancelled",
+    },
+    outcomeStatuses: {
+      proposed: "Proposed",
+      in_progress: "In progress",
+      awaiting_confirmation: "Awaiting confirmation",
+      confirmed: "Confirmed",
+      disputed: "Disputed",
+      cancelled: "Cancelled",
+    },
+  },
+};
+
+const arabic: OpportunityCopy = {
+  feed: {
+    eyebrow: "معلومات موثقة عن الفرص",
+    title: "سجلات مفيدة مع مصدرها واضحاً.",
+    description: "تصفّح الفرص والموارد المنشورة التي تملك مصدراً ومالكاً ومسار تحقق واضحاً.",
+    empty: "لا توجد فرص موثقة منشورة لهذا المسار بعد.",
+    notConfigured: "اربط Supabase لتحميل الفرص الموثقة من قاعدة البيانات المشتركة.",
+    migrationMissing: "مخطط الفرص غير متاح بعد. طبّق ترحيلات قاعدة البيانات قبل تصفّح السجلات الحية.",
+    verified: "موثّق",
+    source: "المصدر",
+    location: "الموقع",
+    deadline: "الموعد النهائي",
+    save: "حفظ",
+    saved: "محفوظ",
+    remove: "إزالة الحفظ",
+    connect: "طلب تواصل",
+    signIn: "سجّل الدخول للحفظ أو التواصل",
+    signInToAct: "سجّل الدخول لاتخاذ هذه الخطوة.",
+    requestSent: "تم إرسال طلب التواصل.",
+  },
+  submission: {
+    eyebrow: "اترك أثراً مفيداً",
+    title: "شارك حاجة أو عرضاً أو تجربة حقيقية.",
+    description: "تبقى المشاركات قيد المراجعة حتى يتحقق منها مشرف مخوّل. لا يتم اعتبار أي مشاركة موثقة تلقائياً.",
+    kind: "نوع السجل",
+    signalKind: "ماذا تشارك؟",
+    titleLabel: "عنوان مختصر",
+    summary: "ملخص",
+    body: "التفاصيل",
+    topics: "المواضيع",
+    sourceUrl: "رابط المصدر (اختياري)",
+    sourceLabel: "اسم المصدر (اختياري)",
+    consent: "أوافق على أن يتواصل معي شخص مناسب بخصوص هذه المشاركة.",
+    submitOpportunity: "إرسال فرصة",
+    submitSignal: "مشاركة إشارة",
+    pending: "جارٍ الإرسال…",
+    submitted: "تم الإرسال للمراجعة.",
+    signIn: "سجّل الدخول للمشاركة",
+    note: "استخدم كلماتك الخاصة. أضف مصدراً عاماً عند وجوده؛ وسيتحقق المشرفون منه قبل النشر.",
+  },
+  workspace: {
+    saved: "الفرص المحفوظة",
+    recommendations: "توصيات مستندة إلى بيانات",
+    demands: "مشاركاتك",
+    connections: "اتصالاتك",
+    outcomes: "تتبع النتائج",
+    noSaved: "لم تحفظ فرصة موثقة بعد.",
+    noRecommendations: "أكمل ملفك الشخصي أو عد عندما تتوفر سجلات موثقة أخرى.",
+    noDemands: "ستظهر حاجاتك وعروضك وتجاربك المرسلة هنا.",
+    noConnections: "ستظهر طلبات التواصل والردود هنا.",
+    noOutcomes: "تبدأ النتائج المؤكدة بعد قبول التواصل وتحديد خطوة تالية واضحة.",
+    status: "الحالة",
+    submitted: "تم الإرسال",
+    requested: "تم الطلب",
+    respond: "الرد",
+    accept: "قبول",
+    decline: "رفض",
+    cancel: "إلغاء",
+    proposeOutcome: "اقتراح نتيجة",
+    start: "تحديد قيد التنفيذ",
+    awaitConfirmation: "طلب التأكيد",
+    confirm: "تأكيد النتيجة",
+    dispute: "الاعتراض على النتيجة",
+    outcomeSummary: "ما الذي ينبغي أن يحدث؟",
+    completionNotes: "ملاحظات الإنجاز",
+    reason: "سبب ظهورها",
+  },
+  status: {
+    notConfigured: "اربط Supabase قبل استخدام هذا الإجراء.",
+    signInRequired: "سجّل الدخول لاستخدام هذا الإجراء.",
+    migrationMissing: "مخطط الفرص المشترك غير متاح بعد. طبّق الترحيلات ثم حاول مرة أخرى.",
+    invalid: "راجع المعلومات وحاول مرة أخرى.",
+    generic: "تعذر إكمال الطلب. يرجى المحاولة مرة أخرى.",
+    saved: "تم الحفظ في مساحتك.",
+    removed: "تمت الإزالة من مساحتك.",
+    connectionSent: "تم إرسال طلب التواصل.",
+    connectionUpdated: "تم تحديث حالة التواصل.",
+    outcomeUpdated: "تم تحديث حالة النتيجة.",
+    submitted: "تم الإرسال للمراجعة.",
+    moderatorRequired: "لا يمكن تنفيذ هذا الإجراء إلا لمشرف مخوّل.",
+    published: "تم النشر بعد التحقق.",
+    archived: "تمت الأرشفة.",
+  },
+  labels: {
+    opportunityKinds: {
+      listing: "دليل",
+      resource: "مورد",
+      activity: "نشاط",
+      collaboration: "تعاون",
+    },
+    signalKinds: {
+      interest: "اهتمام",
+      need: "حاجة",
+      offer: "عرض",
+      experience: "تجربة",
+      feedback: "ملاحظات",
+    },
+    connectionStatuses: {
+      pending: "قيد الانتظار",
+      accepted: "مقبول",
+      declined: "مرفوض",
+      cancelled: "ملغى",
+    },
+    outcomeStatuses: {
+      proposed: "مقترحة",
+      in_progress: "قيد التنفيذ",
+      awaiting_confirmation: "بانتظار التأكيد",
+      confirmed: "مؤكدة",
+      disputed: "متنازع عليها",
+      cancelled: "ملغاة",
+    },
+  },
+};
+
+export function getOpportunityCopy(locale: Locale): OpportunityCopy {
+  return locale === "ar" ? arabic : english;
+}
+
+export function getSectionSubmissionDefaults(section: SectionId): {
+  opportunityKind: OpportunityKind;
+  signalKind: SignalKind;
+} {
+  switch (section) {
+    case "shop-explore":
+      return { opportunityKind: "listing", signalKind: "need" };
+    case "learn-share":
+      return { opportunityKind: "resource", signalKind: "experience" };
+    case "culture-community":
+      return { opportunityKind: "activity", signalKind: "interest" };
+    case "build-collaborate":
+      return { opportunityKind: "collaboration", signalKind: "offer" };
+  }
+}
