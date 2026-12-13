@@ -15,6 +15,9 @@ import {
   type WorkspaceData,
   type WorkspaceDemand,
   type WorkspaceOutcome,
+  type ModerationData,
+  type ModerationDemand,
+  type ModerationOpportunity,
 } from "@/lib/opportunities/types";
 
 type OpportunityRow = {
@@ -64,6 +67,27 @@ type OutcomeRow = {
   status: WorkspaceOutcome["status"];
   summary: string;
   completion_notes: string | null;
+  created_at: string;
+};
+
+type OpportunityLabelRow = {
+  id: string;
+  title: string;
+  section_slug: string;
+};
+
+type ModerationOpportunityRow = OpportunityRow & {
+  source_url: string | null;
+  source_label: string | null;
+};
+
+type ModerationDemandRow = {
+  id: string;
+  section_slug: string;
+  signal_kind: string;
+  title: string;
+  body: string;
+  consent_to_contact: boolean;
   created_at: string;
 };
 
@@ -384,6 +408,8 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
       (row): WorkspaceConnection => ({
         id: row.id,
         opportunityId: row.opportunity_id,
+        opportunityTitle: null,
+        opportunitySection: null,
         status: row.status,
         message: row.message,
         createdAt: row.created_at,
@@ -395,6 +421,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
         id: row.id,
         opportunityId: row.opportunity_id,
         connectionId: row.connection_id,
+        opportunityTitle: null,
         initiatedBy: row.initiated_by,
         beneficiaryUserId: row.beneficiary_user_id,
         status: row.status,
@@ -403,6 +430,32 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
         createdAt: row.created_at,
       }),
     );
+    const relatedOpportunityIds = Array.from(
+      new Set([
+        ...connections.map((connection) => connection.opportunityId),
+        ...outcomes.map((outcome) => outcome.opportunityId),
+      ]),
+    );
+    const opportunityLabels = new Map<string, OpportunityLabelRow>();
+
+    if (relatedOpportunityIds.length > 0) {
+      const { data: labelRows } = await supabase
+        .from("opportunities")
+        .select("id, title, section_slug")
+        .in("id", relatedOpportunityIds);
+      ((labelRows ?? []) as OpportunityLabelRow[]).forEach((row) => {
+        opportunityLabels.set(row.id, row);
+      });
+    }
+
+    connections.forEach((connection) => {
+      const label = opportunityLabels.get(connection.opportunityId);
+      connection.opportunityTitle = label?.title ?? null;
+      connection.opportunitySection = label && isSectionId(label.section_slug) ? label.section_slug : null;
+    });
+    outcomes.forEach((outcome) => {
+      outcome.opportunityTitle = opportunityLabels.get(outcome.opportunityId)?.title ?? null;
+    });
     const ready =
       !profileResult.error &&
       !categoryResult.error &&
@@ -434,5 +487,125 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
     };
   } catch {
     return emptyWorkspace(true);
+  }
+}
+
+export async function getModerationData(): Promise<ModerationData> {
+  if (!hasSupabasePublicEnv()) {
+    return {
+      configured: false,
+      ready: false,
+      authenticated: false,
+      authorized: false,
+      opportunities: [],
+      demands: [],
+    };
+  }
+
+  try {
+    const supabase = await createClient();
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      return {
+        configured: true,
+        ready: true,
+        authenticated: false,
+        authorized: false,
+        opportunities: [],
+        demands: [],
+      };
+    }
+
+    const { data: moderator, error: moderatorError } = await supabase.rpc("is_moderator");
+    if (moderatorError) {
+      return {
+        configured: true,
+        ready: false,
+        authenticated: true,
+        authorized: false,
+        opportunities: [],
+        demands: [],
+      };
+    }
+
+    if (!moderator) {
+      return {
+        configured: true,
+        ready: true,
+        authenticated: true,
+        authorized: false,
+        opportunities: [],
+        demands: [],
+      };
+    }
+
+    const [opportunityResult, demandResult] = await Promise.all([
+      supabase
+        .from("opportunities")
+        .select("id, section_slug, record_kind, title, summary, description, source_url, source_label, verified_at, deadline_at, deliverables, acceptance_criteria, created_at")
+        .eq("status", "pending_review")
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("demand_signals")
+        .select("id, section_slug, signal_kind, title, body, consent_to_contact, created_at")
+        .eq("status", "pending_review")
+        .order("created_at", { ascending: true }),
+    ]);
+
+    const opportunities = ((opportunityResult.data ?? []) as ModerationOpportunityRow[])
+      .filter(
+        (row) =>
+          isSectionId(row.section_slug) &&
+          opportunityKinds.includes(row.record_kind as OpportunityKind),
+      )
+      .map(
+        (row): ModerationOpportunity => ({
+          id: row.id,
+          sectionSlug: row.section_slug as SectionId,
+          recordKind: row.record_kind as OpportunityKind,
+          title: row.title,
+          summary: row.summary,
+          description: row.description,
+          sourceUrl: row.source_url,
+          sourceLabel: row.source_label,
+          createdAt: row.created_at,
+        }),
+      );
+    const demands = ((demandResult.data ?? []) as ModerationDemandRow[])
+      .filter(
+        (row) =>
+          isSectionId(row.section_slug) &&
+          signalKinds.includes(row.signal_kind as SignalKind),
+      )
+      .map(
+        (row): ModerationDemand => ({
+          id: row.id,
+          sectionSlug: row.section_slug as SectionId,
+          signalKind: row.signal_kind as SignalKind,
+          title: row.title,
+          body: row.body,
+          consentToContact: row.consent_to_contact,
+          createdAt: row.created_at,
+        }),
+      );
+
+    return {
+      configured: true,
+      ready: !opportunityResult.error && !demandResult.error,
+      authenticated: true,
+      authorized: true,
+      opportunities,
+      demands,
+    };
+  } catch {
+    return {
+      configured: true,
+      ready: false,
+      authenticated: true,
+      authorized: false,
+      opportunities: [],
+      demands: [],
+    };
   }
 }

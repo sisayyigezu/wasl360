@@ -81,6 +81,8 @@ export type WorkspaceDemand = {
 export type WorkspaceConnection = {
   id: string;
   opportunityId: string;
+  opportunityTitle: string | null;
+  opportunitySection: SectionId | null;
   status: ConnectionStatus;
   message: string | null;
   createdAt: string;
@@ -91,6 +93,7 @@ export type WorkspaceOutcome = {
   id: string;
   opportunityId: string;
   connectionId: string;
+  opportunityTitle: string | null;
   status: OutcomeStatus;
   summary: string;
   completionNotes: string | null;
@@ -113,4 +116,35 @@ export type WorkspaceData = {
   demands: WorkspaceDemand[];
   connections: WorkspaceConnection[];
   outcomes: WorkspaceOutcome[];
+};
+
+export type ModerationOpportunity = {
+  id: string;
+  sectionSlug: SectionId;
+  recordKind: OpportunityKind;
+  title: string;
+  summary: string;
+  description: string | null;
+  sourceUrl: string | null;
+  sourceLabel: string | null;
+  createdAt: string;
+};
+
+export type ModerationDemand = {
+  id: string;
+  sectionSlug: SectionId;
+  signalKind: SignalKind;
+  title: string;
+  body: string;
+  consentToContact: boolean;
+  createdAt: string;
+};
+
+export type ModerationData = {
+  configured: boolean;
+  ready: boolean;
+  authenticated: boolean;
+  authorized: boolean;
+  opportunities: ModerationOpportunity[];
+  demands: ModerationDemand[];
 };
