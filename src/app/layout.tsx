@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "WASL360 | Beyond the Festival",
+    default: "Discover more of Al Dhafra | WASL360",
     template: "%s | WASL360",
   },
   description:
-    "Connecting visitor-generated value with lasting opportunities for Al Dhafra.",
+    "Explore local businesses, discover new experiences, meet people and find opportunities that matter to you in Al Dhafra.",
   applicationName: "WASL360",
 };
 

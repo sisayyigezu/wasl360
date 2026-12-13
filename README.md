@@ -1,20 +1,20 @@
 
 # WASL360
 
-**Beyond the Festival.**
+**Discover more of Al Dhafra.**
 
-WASL360 is a regional opportunity platform designed to
-transform visitor-generated value into lasting opportunities
-for Al Dhafra, United Arab Emirates.
+WASL360 is a public community opportunity platform for Al Dhafra,
+United Arab Emirates. It brings local discovery, knowledge exchange,
+cultural participation and practical collaboration into one place.
 
 ## Product Overview
 
-The platform is organized around four interconnected pillars:
+The public experience is organized around four connected sections:
 
-- **Prosper:** Economic and entrepreneurial opportunities.
-- **Empower:** Community insights and knowledge exchange.
-- **Connect:** Social, cultural and digital relationships.
-- **Mobilize:** Institutional and community opportunities.
+- **Shop & Explore:** Discover local businesses, products and experiences.
+- **Learn & Share:** Exchange ideas, share experiences and find useful resources.
+- **Culture & Community:** Explore traditions, meet people and find shared interests.
+- **Build & Collaborate:** Find partners, explore opportunities and bring ideas to life.
 
 ## Technology
 
@@ -41,6 +41,10 @@ npm run dev
 
 Open http://localhost:3000.
 
+The public foundation is available in English at `/` and Arabic at `/ar`.
+The four section routes are `/shop-explore`, `/learn-share`,
+`/culture-community` and `/build-collaborate`.
+
 ## Quality Checks
 
 ```bash
@@ -54,8 +58,9 @@ npm run build
 
 Under active development.
 
-The current release establishes the application foundation.
-The four opportunity modules and intelligence services are
-planned functionality and are not yet operational.
+The current release establishes the responsive, localized public foundation
+and honest account placeholders. Authentication, persistent submissions,
+verified regional content, opportunity intelligence and outcome tracking are
+not yet connected.
 
 
