@@ -1,289 +1,109 @@
-
 # WASL360
+**Local roots. Shared opportunities.**
 
-**Discover more of Al Dhafra.**
+WASL360 is a bilingual community platform connecting people, businesses, knowledge and opportunities across Al Dhafra, United Arab Emirates.
 
-WASL360 is a public community opportunity platform for Al Dhafra,
-United Arab Emirates. It brings local discovery, knowledge exchange,
-cultural participation and practical collaboration into one place.
+Built around local discovery, economic development, knowledge exchange, cultural participation and collaboration, WASL360 brings together visitors, residents, entrepreneurs, artisans, students, professionals and organizations in one accessible digital space.
 
-## Product Overview
+## The Opportunity
+Liwa International Festival brings together people with diverse interests, experiences, purchasing intentions and connections. Yet the opportunities created through these interactions can remain fragmented or difficult for local communities to access beyond the festival.
 
-The public experience is organized around four connected sections:
+WASL360 addresses this gap by connecting people's interests and experiences with relevant local businesses, resources and opportunities, supporting both recurring engagement and meaningful collaboration throughout the year.
 
-- **Shop & Explore:** Discover local businesses, products and experiences.
-- **Learn & Share:** Exchange ideas, share experiences and find useful resources.
-- **Culture & Community:** Explore traditions, meet people and find shared interests.
-- **Build & Collaborate:** Find partners, explore opportunities and bring ideas to life.
+Rather than replacing existing regional initiatives, WASL360 is designed to complement them and extend their reach.
 
-## Technology
+## Explore WASL360
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Supabase SSR clients and PostgreSQL migrations
+Section | Description
 
-## Local Development
+**Shop & Explore** | Discover local businesses, products and experiences, express purchasing interests and uncover new commercial opportunities.
 
-### Requirements
+**Learn & Share** | Exchange ideas, share practical experiences, discover learning resources and contribute useful community insights.
 
-- Node.js 22 LTS
-- npm
-- Git
+**Culture & Community** | Explore cultural activities, participate in community initiatives and connect through shared interests.
 
-### Installation
+**Build & Collaborate** | Discover partnerships, share resources, find collaborators and contribute to community-led projects.
+The four sections operate through a shared opportunity intelligence layer, allowing interests, needs and resources to inform recommendations across the platform.
 
-```bash
-git clone https://github.com/sisayyigezu/wasl360.git
-cd wasl360
-npm install
-npm run dev
-```
+## Key Features
 
-Open http://localhost:3000.
+- **Open discovery:** Browse public opportunities without creating an account.
+- **Personalized experience:** Select multiple profile categories and interests to receive relevant recommendations.
+- **Local business discovery:** Explore sourced listings and express demand for products and services.
+- **Community insights:** Share feedback, experiences, ideas and practical knowledge.
+- **Demand intelligence:** Identify patterns in community interests through privacy-conscious aggregated insights.
+- **Meaningful connections:** Establish mutually accepted connections with relevant participants.
+- **Outcome tracking:** Follow collaborative activities from initial proposals through completion and beneficiary confirmation.
+- **Verified content:** Moderator-reviewed public listings with source references and verification dates.
+- **Bilingual accessibility:** English and Arabic interfaces with right-to-left layout support.
 
-The public foundation is available in English at `/` and Arabic at `/ar`.
-The four section routes are `/shop-explore`, `/learn-share`,
-`/culture-community` and `/build-collaborate`.
+## What Makes WASL360 Different?
+WASL360 goes beyond conventional tourism directories, marketplaces and networking platforms by connecting multiple forms of community engagement within a unified system.
 
-### Supabase configuration
+A visitor's purchasing interest can inform a local business opportunity. Their practical experience can contribute to community knowledge. Shared interests can encourage cultural participation, while relevant connections can develop into collaborative projects.
 
-The application uses the public Supabase URL and publishable key only. The
-database migration is reproducible and has not been applied automatically.
+The platform supports recurring commercial and social relationships alongside flexible, voluntary contributions, without assuming that every participant possesses specialized expertise or can make long-term commitments.
 
-#### Connect the existing project
+Its recommendation system uses profile interests, opportunity topics and published records to identify relevant opportunities. Outcome tracking distinguishes potential opportunities from completed activities and confirmed results.
 
-1. In the Supabase dashboard, open the `wasl360` project and copy its Project
-   URL and publishable key from **Connect**. The project reference is the
-   subdomain in the dashboard URL, such as `abcdefghijklmnopqrst` in
-   `https://supabase.com/dashboard/project/abcdefghijklmnopqrst`.
-2. Create the local environment file:
+## Who Is It For?
 
-```powershell
-Copy-Item .env.example .env.local
-```
+Community | Benefits
 
-3. Edit `.env.local` with the real public values:
+Visitors and families | Discover local products, experiences and activities.
 
-```text
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-real-key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+Residents | Access community resources, activities and opportunities.
 
-Only these public values belong in the application environment. Never add a
-service-role key, database password, CLI access token or private key to
-`.env.local`, browser code or the repository.
+Businesses and artisans | Understand customer demand and explore commercial opportunities.
 
-#### Apply the migration
+Students and aspiring entrepreneurs | Discover learning resources, market insights and potential collaborators.
 
-For the first live-backend verification, apply the files through the Supabase
-dashboard SQL Editor in this order:
+Professionals and enthusiasts | Exchange knowledge, share experiences and collaborate.
 
-1. Open **SQL Editor → New query** in the `wasl360` project.
-2. Copy the complete contents of
-   `supabase/migrations/0001_initial_schema.sql`, paste them into the query,
-   and click **Run**.
-3. Open a second query, copy the complete contents of
-   `supabase/migrations/0002_harden_profile_grants.sql`, paste them, and click
-   **Run**.
-4. Open a third query, copy the complete contents of
-   `supabase/migrations/0003_opportunity_core.sql`, paste it, and click
-   **Run**.
-5. Confirm the result with:
+Organizations | Connect with communities and identify partnership opportunities.
 
-```sql
-select tablename, rowsecurity
-from pg_tables
-where schemaname = 'public'
-  and tablename in (
-    'profiles', 'profile_categories', 'profile_interests',
-    'moderators', 'opportunities', 'opportunity_topics',
-    'demand_signals', 'saved_opportunities', 'connections', 'outcomes'
-  );
+## Technology Stack
 
-select tablename, policyname, roles, cmd
-from pg_policies
-where schemaname = 'public'
-  and tablename in (
-    'profiles', 'profile_categories', 'profile_interests',
-    'opportunities', 'opportunity_topics', 'demand_signals',
-    'saved_opportunities', 'connections', 'outcomes'
-  )
-order by tablename, policyname;
+Technology | Application
 
-select routine_name
-from information_schema.routines
-where routine_schema = 'public'
-  and routine_name in ('is_moderator', 'get_public_demand_summary');
-```
+Next.js 16 & React 19 | Full-stack web application
 
-All three migrations must be run successfully. Manual SQL Editor execution does not
-populate the CLI migration-history table; do not run `supabase db push` for
-these same files afterward unless you deliberately reconcile that history.
-For future schema work, add a new migration file and use one consistent
-migration workflow.
+TypeScript | Type-safe application development
 
-As an alternative for a migration-tracked deployment, initialize and link the
-CLI from the repository root, then review the dry run before pushing:
+Tailwind CSS v4 | Responsive interface and design system
 
-```powershell
-npx.cmd supabase init
-npx.cmd supabase login
-npx.cmd supabase link --project-ref <project-ref>
-npx.cmd supabase db push --remote --dry-run
-npx.cmd supabase db push --remote
-```
+Supabase Auth | Authentication and session management
 
-The migrations create the private profile tables, the new-user profile trigger,
-verified opportunity and demand tables, explicit grants, moderator-only
-verification and cross-account RLS policies. The `--dry-run` step lets you
-review the target before the write.
+PostgreSQL | Persistent data storage and relational data management
 
-After creating and confirming the first moderator account through the app, run
-this operator-only statement in SQL Editor. Never expose this operation in the
-browser or grant moderation based on a profile category:
+Supabase Row Level Security | Database-level access control
 
-```sql
-insert into public.moderators (user_id)
-select id
-from auth.users
-where email = 'moderator@example.com'
-on conflict (user_id) do nothing;
-```
+Vercel | Cloud hosting and deployment
 
-No regional businesses, programmes, activities or metrics are seeded by these
-migrations. A moderator must publish real, sourced records before the public
-feeds contain data.
+## Architecture
+WASL360 follows a modular architecture in which four interconnected product sections share authentication, data services, recommendation logic and outcome tracking.
 
-#### Configure authentication redirects
+The recommendation engine uses deterministic matching grounded in stored interests, topics and published opportunities, without requiring an external AI service.
 
-In **Authentication → URL Configuration**:
+Database migrations, application source code and configuration templates are maintained within this repository.
 
-- Set **Site URL** to the canonical production URL, for example
-  `https://app.example.com`.
-- Add these exact local redirect URLs:
-  `http://localhost:3000/auth/confirm` and
-  `http://localhost:3000/auth/callback`.
-- Add the matching production URLs:
-  `https://app.example.com/auth/confirm` and
-  `https://app.example.com/auth/callback`.
-- If preview deployments need account testing, add a narrowly scoped Vercel
-  pattern such as
-  `https://*-<team-or-account-slug>.vercel.app/auth/confirm` and the matching
-  `/auth/callback` pattern. Use the exact preview URL instead if preview
-  testing is temporary.
+## Security and Privacy
+WASL360 incorporates security and privacy considerations into its application architecture:
 
-The app sends confirmation links to `/auth/confirm?next=...`. In **Authentication
-→ Emails → Confirm signup**, use the redirect-aware link so the `next` value is
-preserved:
-
-```html
-<a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">
-  Confirm your WASL360 account
-</a>
-```
-
-Keep email/password enabled and keep email confirmation enabled for the first
-real-user test. The confirmation route verifies the token and writes the
-session into secure SSR cookies. The callback route also supports PKCE code
-exchange for future providers.
-
-For a first test, leave **Confirm email** enabled. After changing the setting,
-send a new signup email rather than reusing an old token. The app accepts only
-relative `next` paths, so a redirect cannot be turned into an external URL.
-
-#### Configure Vercel
-
-In **Vercel → Project → Settings → Environment Variables**, add the following
-for Development, Preview and Production as appropriate:
-
-```text
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-real-key
-NEXT_PUBLIC_SITE_URL=https://app.example.com
-```
-
-Set `NEXT_PUBLIC_SITE_URL` separately per environment:
-
-- Development: `http://localhost:3000`.
-- Production: the canonical HTTPS domain, such as `https://app.example.com`.
-- Preview: leave it unset so the server uses Vercel's automatic `VERCEL_URL`, or
-  set the exact preview domain for a controlled test. The matching preview URL
-  must also be in Supabase's redirect allowlist.
-
-Redeploy after changing Vercel variables; existing deployments do not receive
-updated values. To pull Development variables locally with the Vercel CLI:
-
-```powershell
-vercel link
-vercel env pull .env.local
-```
-
-The application uses no AI API for the current core. Recommendations are
-deterministic and grounded in the user's stored interests, opportunity topics,
-titles and summaries. No AI environment variable is required. A future AI
-provider must be added as a server-only integration with its own secret and a
-deterministic fallback; never put that key in `NEXT_PUBLIC_*` variables.
-
-## Live integration test protocol
-
-Run this after local variables, migrations, email settings and (for moderation)
-the operator SQL statement are complete:
-
-1. Start the app with `npm run dev`, open `/create-account`, register Account A
-   with a real inbox, click the confirmation email and confirm that the app
-   returns to `/profile` or `/workspace`.
-2. Save a profile with at least one category and two interests. Refresh the
-   workspace and confirm the profile data persists after signing out and back
-   in.
-3. As Account A, submit one signal and one opportunity. Confirm both appear in
-   Account A's workspace as `pending_review`. Confirm an anonymous browser and
-   Account B cannot see those pending rows.
-4. As the moderator account, open `/moderation`, verify the source details and
-   publish only a record with a real public source. Confirm the public section
-   shows the record, its source link and verification date. Archive a test
-   record and confirm it disappears from public discovery.
-5. As Account B, save the published opportunity. Confirm it appears in Account
-   B's workspace and not in Account A's saved list. Request a connection. As
-   Account A, accept it; then propose a bounded outcome. As Account B, move it
-   through confirmation and confirm it. Check that an outcome is not labelled
-   confirmed before the beneficiary confirms it.
-6. Repeat the browse, signup, workspace and moderation checks under `/ar` and
-   verify that the document direction is RTL and the labels remain natural.
-7. For an authorization smoke test, use two separate accounts and inspect the
-   browser network responses while attempting to access each other's profile,
-   pending submissions, saved rows, connections and outcomes. Expected results
-   are empty/denied results according to the table policy, never another user's
-   private data. Profile categories must not change these results.
-
-For a database-side structural check, rerun the verification queries above and
-confirm `rowsecurity = true` for every application table. Confirm there are no
-grants to `anon` for private tables, and that `moderators` has no direct grant.
-The hosted RLS exercise itself still requires the configured project and two
-real authenticated sessions; it cannot be honestly completed from this
-credential-free workspace.
-
-## Quality Checks
-
-```bash
-npm run lint
-npx next typegen
-npm run typecheck
-npm run build
-```
+- Database-level access controls and explicit permissions.
+- Separation of profile categories from privileged roles.
+- Consent-based connections between participants.
+- Moderator-controlled publication and verification.
+- Privacy thresholds for aggregated demand insights.
+- Separation of public configuration from sensitive credentials.
+- Beneficiary confirmation before outcomes are recorded as confirmed.
+The platform distinguishes expressed interests, proposed opportunities and confirmed outcomes to avoid overstating community impact.
 
 ## Project Status
+WASL360 is an MVP developed for the **Tatweer Hackathon 2026 — Community Track**, with a focus on practical community development and sustained engagement across Al Dhafra.
 
-Under active development.
+The project establishes a foundation for continued regional collaboration, recurring economic opportunities, community learning and cultural participation.
 
-The current release establishes the responsive, localized public foundation,
-Supabase client boundary, account workflows, the opportunity intelligence
-schema, verified-source public feeds, bilingual submissions, personalized
-workspaces, deterministic recommendations, consent-based connections,
-beneficiary-confirmed outcomes and moderator review. It is locally linted,
-type-checked, built and route-probed without credentials. Live email delivery,
-database persistence, RLS isolation, moderator publication and outcome flows
-remain the final external integration checks described above.
+---
 
-
+**WASL360 · Al Dhafra, Abu Dhabi, United Arab Emirates**
