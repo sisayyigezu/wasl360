@@ -37,7 +37,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className="footer-bottom">
         <p>{copy.footer.copyright}</p>
-        <p>{copy.footer.foundationStatus}</p>
       </div>
     </footer>
   );

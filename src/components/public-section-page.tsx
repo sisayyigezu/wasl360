@@ -36,9 +36,6 @@ export async function PublicSectionPage({
               <p className="eyebrow eyebrow-dark">{section.kicker}</p>
               <h1 className="display-title section-hero-title">{section.title}</h1>
               <p className="section-hero-description">{section.description}</p>
-              <p className="section-hero-note">
-                {locale === "ar" ? "تصفّح عام · لا حاجة إلى حساب" : "Public browsing · No account needed"}
-              </p>
             </div>
             <div className="section-hero-signpost">
               <div className="signpost-icon">

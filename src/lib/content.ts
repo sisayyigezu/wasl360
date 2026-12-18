@@ -33,6 +33,11 @@ export type HomeCopy = {
     community: string;
     opportunities: string;
     signIn: string;
+    createAccount: string;
+    account: string;
+    workspace: string;
+    profile: string;
+    signOut: string;
     language: string;
     menu: string;
   };
@@ -341,6 +346,11 @@ const copy = {
       community: "Community",
       opportunities: "Opportunities",
       signIn: "Sign in",
+      createAccount: "Create account",
+      account: "My account",
+      workspace: "My workspace",
+      profile: "Profile",
+      signOut: "Sign out",
       language: "العربية",
       menu: "Open menu",
     },
@@ -399,6 +409,11 @@ const copy = {
       community: "المجتمع",
       opportunities: "الفرص",
       signIn: "تسجيل الدخول",
+      createAccount: "إنشاء حساب",
+      account: "حسابي",
+      workspace: "مساحتي",
+      profile: "الملف الشخصي",
+      signOut: "تسجيل الخروج",
       language: "English",
       menu: "فتح القائمة",
     },

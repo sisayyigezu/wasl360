@@ -227,6 +227,64 @@ a {
   color: var(--ivory);
 }
 
+.header-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.header-account-link-primary {
+  background: var(--palm);
+  color: var(--ivory);
+}
+
+.header-account-menu {
+  position: relative;
+}
+
+.header-account-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.header-account-menu summary::-webkit-details-marker,
+.mobile-account-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 190px;
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  box-shadow: 12px 12px 0 rgba(38, 61, 50, 0.12);
+}
+
+.account-menu-link,
+.account-menu-button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--palm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: start;
+}
+
+.account-menu-link:hover,
+.account-menu-button:hover {
+  background: var(--sandstone);
+}
+
 .mobile-menu {
   display: none;
 }
@@ -1850,6 +1908,36 @@ a {
     margin-top: 0.4rem;
     background: var(--palm);
     color: var(--ivory);
+  }
+
+  .mobile-account-menu {
+    margin-top: 0.4rem;
+  }
+
+  .mobile-account-menu > .mobile-account-link {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    text-align: start;
+  }
+
+  .mobile-account-menu[open] > .mobile-account-link {
+    background: var(--sandstone);
+    color: var(--palm);
+  }
+
+  .mobile-account-panel {
+    display: grid;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-top: 0;
+    background: var(--ivory);
+  }
+
+  .mobile-account-panel .account-menu-link,
+  .mobile-account-panel .account-menu-button {
+    padding: 0.8rem 0.7rem;
   }
 
   .hero-inner,
