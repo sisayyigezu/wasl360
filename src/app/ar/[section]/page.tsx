@@ -16,10 +16,13 @@ export function generateStaticParams() {
 
 export default async function ArabicSectionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ section: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { section } = await params;
+  const submission = (await searchParams).submission;
 
   if (!isSectionId(section)) {
     notFound();
@@ -28,6 +31,7 @@ export default async function ArabicSectionPage({
   return (
     <PublicSectionPage
       locale="ar"
+      initialSubmissionMode={submission === "signal" || submission === "opportunity" ? submission : undefined}
       section={getSectionContent("ar", section as SectionId)}
     />
   );

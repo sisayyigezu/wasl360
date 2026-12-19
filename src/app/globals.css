@@ -2338,10 +2338,25 @@ a {
 .section-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .submission-block { padding-top: 4rem; }
 .submission-choice-heading { display: none; }
+.participation-picker { margin-top: 2rem; }
+.participation-intent-grid,
+.participation-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.participation-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.participation-picker .submission-entry-card,
+.participation-category { display: grid; gap: 0.45rem; padding: 1rem; border: 1px solid var(--border); background: var(--ivory); color: var(--palm); cursor: pointer; text-align: start; }
+.participation-picker .submission-entry-card:hover,
+.participation-category:hover { border-color: var(--burgundy); background: var(--sandstone); }
+.participation-picker .submission-entry-card strong,
+.participation-category strong { font-size: 0.9rem; }
+.participation-picker .submission-entry-card small,
+.participation-category small { color: var(--olive); font-size: 0.72rem; line-height: 1.45; }
+.participation-back { margin-bottom: 1rem; border: 0; background: transparent; cursor: pointer; }
 
 @media (max-width: 760px) {
   .hero-inner { padding-top: 3.4rem; padding-bottom: 3.4rem; }
   .hero-entry-panel { margin-top: 1rem; }
   .section-hero-inner-compact { padding-top: 2rem; padding-bottom: 2.5rem; }
   .section-hero-actions { display: grid; gap: 0.5rem; }
+  .participation-intent-grid,
+  .participation-category-grid { grid-template-columns: 1fr; }
 }

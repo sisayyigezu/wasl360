@@ -130,7 +130,7 @@ export function AuthForm({
 
       <p className="account-switch">
         {content.alternate} {" "}
-        <Link href={localizedPath(locale, isSignIn ? "/create-account" : "/sign-in")}>
+        <Link href={`${localizedPath(locale, isSignIn ? "/create-account" : "/sign-in")}?next=${encodeURIComponent(nextPath)}`}>
           {content.alternateLink}
         </Link>
       </p>

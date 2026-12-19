@@ -12,12 +12,14 @@ export function SubmissionChooser({
   configured,
   locale,
   section,
+  initialMode,
 }: {
   configured: boolean;
   locale: Locale;
   section: SectionId;
+  initialMode?: SubmissionMode;
 }) {
-  const [selectedMode, setSelectedMode] = useState<SubmissionMode | null>(null);
+  const [selectedMode, setSelectedMode] = useState<SubmissionMode | null>(initialMode ?? null);
   const copy = getOpportunityCopy(locale);
   const sectionCopy = getSectionSubmissionCopy(locale, section);
   const entries = [

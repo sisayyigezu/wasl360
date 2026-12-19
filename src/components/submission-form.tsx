@@ -17,7 +17,7 @@ import {
   opportunityKinds,
   signalKinds,
 } from "@/lib/opportunities/types";
-import type { Locale, SectionId } from "@/lib/content";
+import { localizedPath, type Locale, type SectionId } from "@/lib/content";
 
 const initialState: OpportunityActionState = {};
 
@@ -52,9 +52,8 @@ export function SubmissionForm({
   const defaults = getSectionSubmissionDefaults(section);
   const action = mode === "opportunity" ? submitOpportunity : submitDemandSignal;
   const [state, formAction] = useActionState(action, initialState);
-  const signInPath = `${locale === "ar" ? "/ar" : ""}/sign-in?next=${encodeURIComponent(
-    locale === "ar" ? "/ar/workspace" : "/workspace",
-  )}`;
+  const returnPath = `${localizedPath(locale, `/${section}`)}?submission=${mode}`;
+  const signInPath = `${localizedPath(locale, "/sign-in")}?next=${encodeURIComponent(returnPath)}`;
 
   return (
     <section className="submission-section" aria-labelledby={`submission-${section}-${mode}`}>

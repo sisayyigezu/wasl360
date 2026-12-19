@@ -22,7 +22,7 @@ const actionCopy = {
   },
 } as const;
 
-export async function PublicSectionPage({ locale, section }: { locale: Locale; section: SectionContent }) {
+export async function PublicSectionPage({ locale, section, initialSubmissionMode }: { locale: Locale; section: SectionContent; initialSubmissionMode?: "signal" | "opportunity" }) {
   const opportunityFeed = await getPublishedOpportunities(section.id, locale);
   const isArabic = locale === "ar";
   const actions = actionCopy[locale][section.id];
@@ -45,7 +45,7 @@ export async function PublicSectionPage({ locale, section }: { locale: Locale; s
           </div>
         </section>
         <OpportunityFeed data={opportunityFeed} locale={locale} section={section.id} />
-        <SubmissionChooser configured={opportunityFeed.configured && opportunityFeed.ready} locale={locale} section={section.id} />
+        <SubmissionChooser configured={opportunityFeed.configured && opportunityFeed.ready} initialMode={initialSubmissionMode} locale={locale} section={section.id} />
       </main>
     </PublicShell>
   );

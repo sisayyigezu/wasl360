@@ -343,10 +343,10 @@ const arabicSections: Record<SectionId, SectionContent> = {
 const copy = {
   en: {
     nav: {
-      explore: "Explore",
+      explore: "Shop & Explore",
       learn: "Learn & Share",
-      community: "Community",
-      opportunities: "Opportunities",
+      community: "Culture & Community",
+      opportunities: "Build & Collaborate",
       signIn: "Sign in",
       createAccount: "Create account",
       account: "My account",
@@ -408,9 +408,9 @@ const copy = {
   ar: {
     nav: {
       learn: "التعلم والمشاركة",
-      explore: "استكشف",
-      community: "المجتمع",
-      opportunities: "الفرص",
+      explore: "التسوق والاستكشاف",
+      community: "الثقافة والمجتمع",
+      opportunities: "البناء والتعاون",
       signIn: "تسجيل الدخول",
       createAccount: "إنشاء حساب",
       account: "حسابي",
