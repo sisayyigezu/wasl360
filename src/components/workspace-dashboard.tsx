@@ -16,6 +16,7 @@ import {
 import { getOpportunityCopy } from "@/lib/opportunities/content";
 import type { WorkspaceData } from "@/lib/opportunities/types";
 import { getSectionContent, localizedPath, type Locale } from "@/lib/content";
+import { ArrowIcon, SectionIcon } from "@/components/section-icon";
 
 function WorkspaceEmpty({ children }: { children: string }) {
   return <p className="workspace-empty">{children}</p>;
@@ -34,6 +35,12 @@ export function WorkspaceDashboard({
     profileCategoryValues.includes(category as ProfileCategory),
   );
   const outcomeConnectionIds = new Set(data.outcomes.map((outcome) => outcome.connectionId));
+  const activityItems = [
+    { label: copy.workspace.saved, count: data.saved.length, href: "#workspace-saved-title" },
+    { label: copy.workspace.demands, count: data.demands.length, href: "#workspace-demands-title" },
+    { label: copy.workspace.connections, count: data.connections.length, href: "#workspace-connections-title" },
+    { label: copy.workspace.outcomes, count: data.outcomes.length, href: "#workspace-outcomes-title" },
+  ];
 
   return (
     <section className="workspace-card workspace-dashboard" aria-labelledby="workspace-title">
@@ -79,6 +86,15 @@ export function WorkspaceDashboard({
         </article>
       </div>
 
+      <nav className="workspace-activity-grid" aria-label={copy.workspace.activity}>
+        {activityItems.map((item) => (
+          <Link className="workspace-activity-card" href={item.href} key={item.label}>
+            <span>{item.label}</span>
+            <strong>{item.count}</strong>
+          </Link>
+        ))}
+      </nav>
+
       <section className="workspace-section" aria-labelledby="workspace-saved-title">
         <div className="workspace-section-heading">
           <p className="panel-label">{copy.workspace.saved}</p>
@@ -114,23 +130,53 @@ export function WorkspaceDashboard({
         {data.recommendations.length === 0 ? (
           <WorkspaceEmpty>{copy.workspace.noRecommendations}</WorkspaceEmpty>
         ) : (
-          <div className="workspace-opportunity-grid">
-            {data.recommendations.map((item) => (
-              <article className="workspace-record" key={item.id}>
-                <p className="record-kind">{copy.labels.opportunityKinds[item.recordKind]}</p>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <p className="workspace-reason"><strong>{copy.workspace.reason}:</strong> {item.reason}</p>
+          (() => {
+            const lead = data.recommendations[0];
+            return (
+              <article className="workspace-brief">
+                <p className="panel-label">
+                  {lead.recordOrigin === "external_resource"
+                    ? copy.workspace.resourceSuggestion
+                    : copy.workspace.communityOpportunity}
+                </p>
+                <h3>{lead.title}</h3>
+                <p className="workspace-brief-summary">{lead.summary}</p>
+                <p className="workspace-reason"><strong>{copy.workspace.reason}:</strong> {lead.reason}</p>
+
+                <div className="workspace-brief-resources">
+                  <h4>{copy.workspace.resources}</h4>
+                  {data.recommendations.slice(0, 3).map((item) => (
+                    <Link
+                      className="workspace-resource-row"
+                      href={item.sourceUrl}
+                      key={item.id}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span className="workspace-resource-icon"><SectionIcon name={item.sectionSlug} /></span>
+                      <span>
+                        <strong>{item.title}</strong>
+                        <small>{getSectionContent(locale, item.sectionSlug).title}</small>
+                      </span>
+                      <ArrowIcon direction="right" />
+                    </Link>
+                  ))}
+                </div>
+
+                <p className="workspace-brief-next-step">
+                  <strong>{copy.workspace.nextStep}:</strong>{" "}
+                  {lead.recordOrigin === "external_resource" ? lead.sourceLabel : copy.workspace.communityOpportunity}
+                </p>
                 <OpportunityActions
                   locale={locale}
-                  opportunityId={item.id}
-                  recordOrigin={item.recordOrigin}
-                  saved={item.saved}
-                  sourceUrl={item.sourceUrl}
+                  opportunityId={lead.id}
+                  recordOrigin={lead.recordOrigin}
+                  saved={lead.saved}
+                  sourceUrl={lead.sourceUrl}
                 />
               </article>
-            ))}
-          </div>
+            );
+          })()
         )}
       </section>
 

@@ -7,7 +7,6 @@ import {
   type Locale,
 } from "@/lib/content";
 import { ArrowIcon } from "@/components/section-icon";
-import { DuneArtwork } from "@/components/dune-artwork";
 import { PublicShell } from "@/components/public-shell";
 import { SectionIcon } from "@/components/section-icon";
 
@@ -41,7 +40,11 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
 
             <div className="hero-art-wrap">
-              <DuneArtwork />
+              <div className="hero-brief-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
               <div className="hero-art-caption">
                 <p className="caption-label">{copy.hero.visualLabel}</p>
                 <p className="caption-title">{copy.hero.visualTitle}</p>
@@ -115,27 +118,42 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="invitation-section">
-          <div className="invitation-inner">
-            <div>
-              <p className="eyebrow eyebrow-dark">{copy.invitation.kicker}</p>
-              <h2 className="display-title invitation-title">{copy.invitation.title}</h2>
-            </div>
-            <div className="invitation-side">
-              <p>{copy.invitation.body}</p>
-              <div className="invitation-actions">
-                <Link className="button button-dark" href={localizedPath(locale, "/create-account")}>
-                  {copy.invitation.primaryAction}
-                  <ArrowIcon direction="right" />
-                </Link>
-                <Link className="text-link text-link-dark" href={localizedPath(locale, "/shop-explore")}>
-                  {copy.invitation.secondaryAction}
-                  <ArrowIcon />
-                </Link>
+        <section className="get-involved-section" id="get-involved">
+          <div className="get-involved-inner">
+            <div className="section-heading-row section-heading-row-tight">
+              <div>
+                <p className="eyebrow eyebrow-dark">{locale === "ar" ? "شارك بطريقتك" : "Get involved"}</p>
+                <h2 className="display-title section-title">
+                  {locale === "ar" ? "ابدأ بخطوة واضحة." : "Start with a clear next step."}
+                </h2>
               </div>
+              <p className="section-lede">
+                {locale === "ar"
+                  ? "شارك اهتماماً أو فكرة، أو انشر فرصة يمكن للآخرين اكتشافها."
+                  : "Share an interest or idea, or post an opportunity for others to discover."}
+              </p>
+            </div>
+            <div className="get-involved-list">
+              <Link className="get-involved-row" href={localizedPath(locale, "/shop-explore#submission-choice-shop-explore")}>
+                <span className="get-involved-icon">+</span>
+                <span>
+                  <strong>{locale === "ar" ? "شارك اهتماماً أو فكرة" : "Share an interest or idea"}</strong>
+                  <small>{locale === "ar" ? "أخبرنا بما تبحث عنه." : "Tell us what you are looking for."}</small>
+                </span>
+                <ArrowIcon direction="right" />
+              </Link>
+              <Link className="get-involved-row" href={localizedPath(locale, "/build-collaborate#submission-choice-build-collaborate")}>
+                <span className="get-involved-icon">↗</span>
+                <span>
+                  <strong>{locale === "ar" ? "انشر فرصة" : "Post an opportunity"}</strong>
+                  <small>{locale === "ar" ? "شارك منتجاً أو مورداً أو تعاوناً." : "Offer a product, resource or collaboration."}</small>
+                </span>
+                <ArrowIcon direction="right" />
+              </Link>
             </div>
           </div>
         </section>
+
       </main>
     </PublicShell>
   );

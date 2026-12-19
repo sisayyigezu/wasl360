@@ -81,6 +81,11 @@ export type OpportunityCopy = {
     outcomeSummary: string;
     completionNotes: string;
     reason: string;
+    activity: string;
+    resourceSuggestion: string;
+    communityOpportunity: string;
+    resources: string;
+    nextStep: string;
   };
   status: {
     notConfigured: string;
@@ -187,6 +192,11 @@ const english: OpportunityCopy = {
     outcomeSummary: "What should happen",
     completionNotes: "Completion notes",
     reason: "Why this is here",
+    activity: "My activity",
+    resourceSuggestion: "Resource-based suggestion",
+    communityOpportunity: "Community opportunity",
+    resources: "Resources to explore",
+    nextStep: "Next step",
   },
   status: {
     notConfigured: "Connect Supabase before using this workspace action.",
@@ -315,6 +325,11 @@ const arabic: OpportunityCopy = {
     outcomeSummary: "ما الذي ينبغي أن يحدث؟",
     completionNotes: "ملاحظات الإنجاز",
     reason: "سبب ظهورها",
+    activity: "نشاطي",
+    resourceSuggestion: "اقتراح مستند إلى مورد",
+    communityOpportunity: "فرصة مجتمعية",
+    resources: "موارد للاستكشاف",
+    nextStep: "الخطوة التالية",
   },
   status: {
     notConfigured: "اربط Supabase قبل استخدام هذا الإجراء.",
