@@ -34,10 +34,5 @@ Its deterministic recommendation mechanism also avoids mandatory external AI inf
 
 The approach is designed to support continued engagement beyond the festival while remaining accessible to ordinary visitors who may not possess specialized expertise or professional connections.
 
-## Scope of Novelty
 
-WASL360 does not claim to have invented recommendation algorithms, online marketplaces or collaboration systems individually.
 
-Its contribution lies in integrating these mechanisms around Al Dhafra's specific challenge of converting seasonal engagement into lasting local opportunities.
-
-This comparison covers selected relevant regional solutions and does not establish worldwide uniqueness. No official partnership with the referenced organizations is claimed.
