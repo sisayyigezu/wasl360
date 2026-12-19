@@ -2344,6 +2344,14 @@ a {
 .participation-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .participation-picker .submission-entry-card,
 .participation-category { display: grid; gap: 0.45rem; padding: 1rem; border: 1px solid var(--border); background: var(--ivory); color: var(--palm); cursor: pointer; text-align: start; }
+.participation-intent-card { position: relative; min-height: 150px; align-content: start; overflow: hidden; border-top: 4px solid var(--gold) !important; box-shadow: 0 8px 0 rgba(38, 61, 50, 0.05); transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.participation-intent-card::before { display: grid; width: 2.35rem; height: 2.35rem; margin-bottom: 0.65rem; place-items: center; border: 1px solid var(--burgundy); border-radius: 50%; color: var(--burgundy); content: "+"; font-size: 1.35rem; font-weight: 400; }
+.participation-intent-card:nth-child(2)::before { content: "↗"; font-size: 1rem; }
+.participation-intent-card::after { position: absolute; right: 1.2rem; bottom: 1rem; color: var(--burgundy); content: "→"; font-size: 1.25rem; transition: transform 180ms ease; }
+.participation-intent-card:hover { box-shadow: 0 12px 0 rgba(38, 61, 50, 0.09); transform: translateY(-3px); }
+.participation-intent-card:hover::after { transform: translateX(4px); }
+.participation-intent-card strong { font-family: var(--display-font); font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 400; letter-spacing: -0.03em; }
+[dir="rtl"] .participation-intent-card::after { right: auto; left: 1.2rem; content: "←"; }
 .participation-picker .submission-entry-card:hover,
 .participation-category:hover { border-color: var(--burgundy); background: var(--sandstone); }
 .participation-picker .submission-entry-card strong,
