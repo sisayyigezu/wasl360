@@ -91,7 +91,7 @@ const englishSections: Record<SectionId, SectionContent> = {
     description:
       "Find local businesses, products and experiences that fit the way you want to spend time in Al Dhafra.",
     intro:
-      "Start with what you are curious about. A useful directory should make it easier to discover something local, express what you are looking for, and return with intent.",
+      "Find local products, services and experiences, then save what you want to revisit or share what you are looking for.",
     highlights: [
       {
         title: "Discover with context",
@@ -132,7 +132,7 @@ const englishSections: Record<SectionId, SectionContent> = {
     description:
       "Exchange ideas, share lived experience and find learning resources that can travel further than a single visit.",
     intro:
-      "Useful knowledge does not always come with a formal title. WASL360 makes room for ordinary opinions, practical experience, enthusiast insight and verified expertise without confusing them.",
+      "Explore useful resources, share what you have learned and ask questions that help others.",
     highlights: [
       {
         title: "Share what you noticed",
@@ -173,7 +173,7 @@ const englishSections: Record<SectionId, SectionContent> = {
     description:
       "Explore traditions, meet people and find shared interests that keep Al Dhafra part of your story.",
     intro:
-      "A destination becomes meaningful through the relationships and memories people carry forward. Discover respectful ways to participate, return and stay connected.",
+      "Discover local stories and activities, and find simple ways to take part respectfully.",
     highlights: [
       {
         title: "Follow a shared thread",
@@ -214,7 +214,7 @@ const englishSections: Record<SectionId, SectionContent> = {
     description:
       "Find partners, explore opportunities and bring ideas to life with a clear next step.",
     intro:
-      "Good collaboration is specific. It has an owner, a useful outcome, a bounded ask and a way to know when the work is complete.",
+      "Find people, resources and support for a practical idea, project or collaboration.",
     highlights: [
       {
         title: "Make a clear ask",
@@ -258,7 +258,7 @@ const arabicSections: Record<SectionId, SectionContent> = {
     description:
       "اكتشف الأعمال والمنتجات والتجارب المحلية التي تناسب الطريقة التي ترغب بها في قضاء وقتك في الظفرة.",
     intro:
-      "ابدأ بما يثير فضولك. يساعدك الدليل المفيد على اكتشاف شيء محلي، والتعبير عمّا تبحث عنه، والعودة باهتمام واضح.",
+      "اكتشف المنتجات والخدمات والتجارب المحلية، واحفظ ما ترغب في العودة إليه أو شارك ما تبحث عنه.",
     highlights: [
       { title: "اكتشف مع السياق", body: "طريقة أوضح لاستكشاف العروض والتجارب والروابط المفيدة مع الحفاظ على قصتها." },
       { title: "عبّر عن حاجة حقيقية", body: "شارك منتجاً أو خدمة ستبحث عنها فعلاً، لتصبح مؤشرات الطلب المتكرر مفهومة دون اعتبارها إيراداً مؤكداً." },
@@ -280,7 +280,7 @@ const arabicSections: Record<SectionId, SectionContent> = {
     description:
       "تبادل الأفكار وشارك تجاربك واكتشف موارد تعليمية يمكن أن تتجاوز زيارة واحدة.",
     intro:
-      "لا تأتي المعرفة المفيدة دائماً مع لقب رسمي. يتيح WASL360 مساحة للرأي والتجربة العملية وخبرة الهواة والخبرة المهنية الموثقة دون الخلط بينها.",
+      "استكشف الموارد المفيدة، وشارك ما تعلمته، واطرح أسئلة تساعد الآخرين.",
     highlights: [
       { title: "شارك ما لاحظته", body: "حوّل الملاحظات والأسئلة والتجارب إلى شيء يمكن لشخص آخر الاستفادة منه." },
       { title: "حافظ على السياق", body: "ميّز بين التفضيل والتجربة، وبين التجربة والتأهيل المهني." },
@@ -302,7 +302,7 @@ const arabicSections: Record<SectionId, SectionContent> = {
     description:
       "استكشف التقاليد وتعرّف إلى الناس واعثر على اهتمامات مشتركة تجعل الظفرة جزءاً من قصتك.",
     intro:
-      "يصبح المكان ذا معنى من خلال العلاقات والذكريات التي يحملها الناس معهم. اكتشف طرقاً محترمة للمشاركة والعودة والبقاء على تواصل.",
+      "اكتشف القصص والأنشطة المحلية، وابحث عن طرق بسيطة للمشاركة باحترام.",
     highlights: [
       { title: "اتبع خيطاً مشتركاً", body: "اعثر على أنشطة ثقافية واهتمامات مجتمعية تناسب طريقة مشاركتك." },
       { title: "اترك مساحة للاحترام", body: "تعامل مع القصص والصور والمساهمات الرقمية بموافقة واضحة وعناية." },
@@ -324,7 +324,7 @@ const arabicSections: Record<SectionId, SectionContent> = {
     description:
       "اعثر على شركاء واستكشف الفرص وحوّل الأفكار إلى خطوات واضحة.",
     intro:
-      "يكون التعاون الجيد محدداً. له صاحب واضح ونتيجة مفيدة وطلب محدود وطريقة لمعرفة اكتمال العمل.",
+      "اعثر على أشخاص وموارد ودعم لفكرة أو مشروع أو تعاون عملي.",
     highlights: [
       { title: "قدّم طلباً واضحاً", body: "صف الحاجة أو المورد أو الفرصة حتى يفهم الأشخاص المناسبون دورهم." },
       { title: "حدّد نطاق العمل", body: "ضع نتيجة ومهام ومواعيد ومعايير قبول قبل طلب المساهمة." },
