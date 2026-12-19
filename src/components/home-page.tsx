@@ -36,22 +36,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-        <section className="section-block section-block-first" id="explore">
-          <div className="section-heading-row">
-            <div><p className="eyebrow eyebrow-dark">{copy.sectionIntro.kicker}</p><h2 className="display-title section-title">{copy.sectionIntro.title}</h2></div>
-            <p className="section-lede">{copy.sectionIntro.description}</p>
-          </div>
-          <div className="section-card-grid">
-            {sectionIds.map((sectionId, index) => {
-              const section = copy.sections[sectionId];
-              return <Link className={`section-card section-card-${index + 1}`} href={localizedPath(locale, `/${section.id}`)} key={section.id}>
-                <div className="section-card-topline"><span className="section-number">0{index + 1}</span><span className="section-card-icon"><SectionIcon name={section.id} /></span></div>
-                <div className="section-card-copy"><p className="card-kicker">{section.kicker}</p><h3>{section.title}</h3><p>{section.description}</p></div>
-                <span className="card-link-label">{locale === "ar" ? "اكتشف المسار" : "Explore"}<ArrowIcon direction="right" /></span>
-              </Link>;
-            })}
-          </div>
-        </section>
         <section className="get-involved-section" id="get-involved">
           <div className="get-involved-inner">
             <div className="section-heading-row section-heading-row-tight">
