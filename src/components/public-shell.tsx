@@ -8,14 +8,16 @@ export function PublicShell({
   children,
   locale,
   activeSection,
+  currentPath,
 }: {
   children: ReactNode;
   locale: Locale;
   activeSection?: SectionId;
+  currentPath?: string;
 }) {
   return (
     <div className="site-shell">
-      <SiteHeader activeSection={activeSection} locale={locale} />
+      <SiteHeader activeSection={activeSection} currentPath={currentPath} locale={locale} />
       {children}
       <SiteFooter locale={locale} />
     </div>

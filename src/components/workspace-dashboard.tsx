@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { signOut } from "@/app/auth/actions";
 import { OpportunityActions } from "@/components/opportunity-actions";
 import {
   ConnectionActions,
@@ -46,18 +45,10 @@ export function WorkspaceDashboard({
     <section className="workspace-card workspace-dashboard" aria-labelledby="workspace-title">
       <div className="workspace-heading">
         <div>
-          <p className="eyebrow eyebrow-dark">{accountCopy.workspace.eyebrow}</p>
           <h1 className="display-title account-title" id="workspace-title">
             {accountCopy.workspace.title}
           </h1>
-          <p className="account-lede">{accountCopy.workspace.lede}</p>
         </div>
-        <form action={signOut}>
-          <input name="locale" type="hidden" value={locale} />
-          <button className="button button-dark" type="submit">
-            {accountCopy.workspace.signOut}
-          </button>
-        </form>
       </div>
 
       {!data.ready ? (
@@ -70,7 +61,6 @@ export function WorkspaceDashboard({
         <article className="workspace-panel">
           <p className="panel-label">{accountCopy.workspace.profile}</p>
           <h2>{data.displayName || "—"}</h2>
-          <p>{accountCopy.workspace.email}: {data.email || "—"}</p>
         </article>
         <article className="workspace-panel">
           <p className="panel-label">{accountCopy.workspace.categories}</p>
@@ -132,10 +122,15 @@ export function WorkspaceDashboard({
         ) : (
           (() => {
             const lead = data.recommendations[0];
+            const relatedResources = data.recommendations
+              .filter((item) => item.id !== lead.id && item.sourceUrl !== lead.sourceUrl)
+              .slice(0, 3);
             return (
               <article className="workspace-brief">
                 <p className="panel-label">
-                  {lead.recordOrigin === "external_resource"
+                  {lead.matchType === "discovery"
+                    ? copy.workspace.discoverySuggestion
+                    : lead.recordOrigin === "external_resource"
                     ? copy.workspace.resourceSuggestion
                     : copy.workspace.communityOpportunity}
                 </p>
@@ -145,7 +140,7 @@ export function WorkspaceDashboard({
 
                 <div className="workspace-brief-resources">
                   <h4>{copy.workspace.resources}</h4>
-                  {data.recommendations.slice(0, 3).map((item) => (
+                  {relatedResources.map((item) => (
                     <Link
                       className="workspace-resource-row"
                       href={item.sourceUrl}
@@ -165,7 +160,7 @@ export function WorkspaceDashboard({
 
                 <p className="workspace-brief-next-step">
                   <strong>{copy.workspace.nextStep}:</strong>{" "}
-                  {lead.recordOrigin === "external_resource" ? lead.sourceLabel : copy.workspace.communityOpportunity}
+                  {lead.recordOrigin === "external_resource" ? copy.workspace.externalNextStep : copy.workspace.communityNextStep}
                 </p>
                 <OpportunityActions
                   locale={locale}

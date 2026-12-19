@@ -14,6 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 type SiteHeaderProps = {
   locale: Locale;
   activeSection?: SectionId;
+  currentPath?: string;
 };
 
 async function getAuthenticatedUser(): Promise<User | null> {
@@ -70,7 +71,7 @@ function AccountLinks({ locale }: { locale: Locale }) {
   );
 }
 
-export async function SiteHeader({ locale, activeSection }: SiteHeaderProps) {
+export async function SiteHeader({ locale, activeSection, currentPath }: SiteHeaderProps) {
   const copy = getHomeCopy(locale);
   const user = await getAuthenticatedUser();
   const navItems = [
@@ -81,7 +82,9 @@ export async function SiteHeader({ locale, activeSection }: SiteHeaderProps) {
   ];
   const alternateLocale: Locale = locale === "en" ? "ar" : "en";
   const alternateHref =
-    activeSection === undefined
+    currentPath
+      ? localizedPath(alternateLocale, currentPath)
+      : activeSection === undefined
       ? localizedPath(alternateLocale, "/")
       : localizedPath(alternateLocale, `/${activeSection}`);
 

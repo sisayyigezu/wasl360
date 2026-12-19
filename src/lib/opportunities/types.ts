@@ -134,7 +134,7 @@ export type WorkspaceData = {
   categories: string[];
   interests: string[];
   saved: WorkspaceOpportunity[];
-  recommendations: Array<WorkspaceOpportunity & { reason: string }>;
+  recommendations: Array<WorkspaceOpportunity & { reason: string; matchType: "personalized" | "discovery" }>;
   demandSummary: DemandSummary[];
   demands: WorkspaceDemand[];
   submissions: WorkspaceSubmission[];

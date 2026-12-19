@@ -11,7 +11,7 @@ function SignInUnavailable({ locale }: { locale: Locale }) {
   const copy = getAccountCopy(locale);
 
   return (
-    <PublicShell locale={locale}>
+    <PublicShell currentPath="/workspace" locale={locale}>
       <main className="account-page">
         <section className="account-card" aria-labelledby="workspace-title">
           <p className="eyebrow eyebrow-dark">{copy.workspace.eyebrow}</p>
@@ -40,7 +40,7 @@ export async function WorkspacePage({ locale }: { locale: Locale }) {
   }
 
   return (
-    <PublicShell locale={locale}>
+    <PublicShell currentPath="/workspace" locale={locale}>
       <main className="account-page account-page-stack">
         <WorkspaceDashboard data={data} locale={locale} />
       </main>

@@ -86,9 +86,12 @@ export type OpportunityCopy = {
     reason: string;
     activity: string;
     resourceSuggestion: string;
+    discoverySuggestion: string;
     communityOpportunity: string;
     resources: string;
     nextStep: string;
+    externalNextStep: string;
+    communityNextStep: string;
   };
   status: {
     notConfigured: string;
@@ -175,7 +178,7 @@ const english: OpportunityCopy = {
     outcomes: "Outcome tracking",
     sharedPatterns: "Shared demand patterns",
     noSaved: "You have not saved a verified opportunity yet.",
-    noRecommendations: "Complete your profile or return when more verified records are available.",
+    noRecommendations: "No matching opportunities are available yet. Browse the four sections for more regional resources.",
     noDemands: "Your submitted needs, offers and experiences will appear here.",
     noOpportunityPosts: "Your opportunity posts will appear here after you submit them.",
     noConnections: "Connection requests and responses will appear here.",
@@ -200,9 +203,12 @@ const english: OpportunityCopy = {
     reason: "Why this is here",
     activity: "My activity",
     resourceSuggestion: "Resource-based suggestion",
+    discoverySuggestion: "Discovery suggestion",
     communityOpportunity: "Community opportunity",
     resources: "Resources to explore",
     nextStep: "Next step",
+    externalNextStep: "Visit the official source to explore this resource.",
+    communityNextStep: "Review the details and request a connection with the listed participant.",
   },
   status: {
     notConfigured: "Connect Supabase before using this workspace action.",
@@ -311,7 +317,7 @@ const arabic: OpportunityCopy = {
     outcomes: "تتبع النتائج",
     sharedPatterns: "أنماط الاهتمام المشتركة",
     noSaved: "لم تحفظ فرصة موثقة بعد.",
-    noRecommendations: "أكمل ملفك الشخصي أو عد عندما تتوفر سجلات موثقة أخرى.",
+    noRecommendations: "لا توجد فرص مطابقة حالياً. تصفح الأقسام الأربعة لمزيد من الموارد الإقليمية.",
     noDemands: "ستظهر حاجاتك وعروضك وتجاربك المرسلة هنا.",
     noOpportunityPosts: "ستظهر فرصك هنا بعد إرسالها للمراجعة.",
     noConnections: "ستظهر طلبات التواصل والردود هنا.",
@@ -336,9 +342,12 @@ const arabic: OpportunityCopy = {
     reason: "سبب ظهورها",
     activity: "نشاطي",
     resourceSuggestion: "اقتراح مستند إلى مورد",
+    discoverySuggestion: "اقتراح للاستكشاف",
     communityOpportunity: "فرصة مجتمعية",
     resources: "موارد للاستكشاف",
     nextStep: "الخطوة التالية",
+    externalNextStep: "زر المصدر الرسمي لاستكشاف هذا المورد.",
+    communityNextStep: "راجع التفاصيل واطلب التواصل مع المشارك المذكور.",
   },
   status: {
     notConfigured: "اربط Supabase قبل استخدام هذا الإجراء.",
