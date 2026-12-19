@@ -30,6 +30,7 @@ export type SectionContent = {
 export type HomeCopy = {
   nav: {
     explore: string;
+    learn: string;
     community: string;
     opportunities: string;
     signIn: string;
@@ -343,6 +344,7 @@ const copy = {
   en: {
     nav: {
       explore: "Explore",
+      learn: "Learn & Share",
       community: "Community",
       opportunities: "Opportunities",
       signIn: "Sign in",
@@ -356,9 +358,9 @@ const copy = {
     },
     hero: {
       kicker: "Liwa · Al Dhafra · UAE",
-      title: "Discover more of Al Dhafra.",
+      title: "Local roots. Shared opportunities.",
       description:
-        "Explore local businesses, discover new experiences, meet people and find opportunities that matter to you.",
+        "Discover local businesses, exchange ideas, connect with communities and find new opportunities across Al Dhafra.",
       primaryAction: "Start exploring",
       secondaryAction: "See how it works",
       note: "Browse freely. Keep what matters close.",
@@ -405,6 +407,7 @@ const copy = {
   },
   ar: {
     nav: {
+      learn: "التعلم والمشاركة",
       explore: "استكشف",
       community: "المجتمع",
       opportunities: "الفرص",

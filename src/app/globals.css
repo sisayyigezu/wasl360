@@ -2454,3 +2454,47 @@ a {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Final release compact interface adjustments */
+.hero-inner {
+  min-height: min(600px, calc(100dvh - 88px));
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+
+.hero-entry-panel {
+  display: grid;
+  border: 1px solid rgba(248, 245, 239, 0.28);
+  background: rgba(232, 220, 200, 0.16);
+}
+
+.hero-entry {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.2);
+  color: var(--ivory);
+}
+
+.hero-entry:last-child { border-bottom: 0; }
+.hero-entry:hover { background: rgba(248, 245, 239, 0.1); }
+.hero-entry-icon { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border: 1px solid var(--gold); color: var(--gold); }
+.hero-entry strong, .hero-entry small { display: block; }
+.hero-entry strong { font-size: 0.92rem; }
+.hero-entry small { margin-top: 0.25rem; color: rgba(248, 245, 239, 0.7); font-size: 0.72rem; line-height: 1.45; }
+
+.section-hero-inner-compact { min-height: auto; padding-top: 3rem; padding-bottom: 3rem; }
+.section-hero-signpost-compact { display: flex; min-height: 0; align-items: center; gap: 1rem; padding: 1.25rem; }
+.section-hero-signpost-compact svg { flex: 0 0 auto; color: var(--gold); }
+.section-hero-signpost-compact span { color: rgba(248, 245, 239, 0.76); font-size: 0.82rem; line-height: 1.6; }
+.section-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+.submission-block { padding-top: 4rem; }
+.submission-choice-heading { display: none; }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hero-entry-panel { margin-top: 1rem; }
+  .section-hero-inner-compact { padding-top: 2rem; padding-bottom: 2.5rem; }
+  .section-hero-actions { display: grid; gap: 0.5rem; }
+}

@@ -75,6 +75,7 @@ export async function SiteHeader({ locale, activeSection }: SiteHeaderProps) {
   const user = await getAuthenticatedUser();
   const navItems = [
     { label: copy.nav.explore, href: "/shop-explore", section: "shop-explore" as const },
+    { label: copy.nav.learn, href: "/learn-share", section: "learn-share" as const },
     { label: copy.nav.community, href: "/culture-community", section: "culture-community" as const },
     { label: copy.nav.opportunities, href: "/build-collaborate", section: "build-collaborate" as const },
   ];

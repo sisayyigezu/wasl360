@@ -34,14 +34,7 @@ export function SubmissionChooser({
   ];
 
   return (
-    <section className="submission-block section-block" aria-labelledby={`submission-choice-${section}`}>
-      <div className="submission-choice-heading">
-        <p className="eyebrow eyebrow-dark">{copy.submission.eyebrow}</p>
-        <h2 className="display-title section-title" id={`submission-choice-${section}`}>
-          {copy.submission.title}
-        </h2>
-        <p className="section-lede">{copy.submission.description}</p>
-      </div>
+    <section className="submission-block section-block" aria-label={copy.submission.title} id={`submission-choice-${section}`}>
 
       <div className="submission-entry-grid" role="list">
         {entries.map((entry, index) => (

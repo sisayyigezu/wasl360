@@ -4,120 +4,48 @@ import { ArrowIcon, SectionIcon } from "@/components/section-icon";
 import { OpportunityFeed } from "@/components/opportunity-feed";
 import { PublicShell } from "@/components/public-shell";
 import { SubmissionChooser } from "@/components/submission-chooser";
-import { getHomeCopy, localizedPath, type Locale, type SectionContent } from "@/lib/content";
+import { localizedPath, type Locale, type SectionContent } from "@/lib/content";
 import { getPublishedOpportunities } from "@/lib/opportunities/data";
 
-export async function PublicSectionPage({
-  locale,
-  section,
-}: {
-  locale: Locale;
-  section: SectionContent;
-}) {
-  const copy = getHomeCopy(locale);
-  const alternateSectionId = section.id === "shop-explore" ? "learn-share" : "shop-explore";
+const actionCopy = {
+  en: {
+    "shop-explore": ["Find local products", "Express purchasing interest", "Post a product or service"],
+    "learn-share": ["Explore learning resources", "Share an experience", "Ask a question"],
+    "culture-community": ["Explore activities", "Share a story", "Suggest an activity"],
+    "build-collaborate": ["Find collaborators", "Explore business support", "Post an opportunity"],
+  },
+  ar: {
+    "shop-explore": ["العثور على المنتجات المحلية", "التعبير عن اهتمام بالشراء", "نشر منتج أو خدمة"],
+    "learn-share": ["استكشاف موارد التعلم", "مشاركة تجربة", "طرح سؤال"],
+    "culture-community": ["استكشاف الأنشطة", "مشاركة قصة", "اقتراح نشاط"],
+    "build-collaborate": ["العثور على شركاء", "استكشاف دعم الأعمال", "نشر فرصة"],
+  },
+} as const;
+
+export async function PublicSectionPage({ locale, section }: { locale: Locale; section: SectionContent }) {
   const opportunityFeed = await getPublishedOpportunities(section.id, locale);
   const isArabic = locale === "ar";
-
+  const actions = actionCopy[locale][section.id];
   return (
     <PublicShell activeSection={section.id} locale={locale}>
       <main>
         <section className={`section-hero section-hero-${section.id}`}>
-          <div className="section-hero-inner">
+          <div className="section-hero-inner section-hero-inner-compact">
             <div className="section-hero-copy">
-              <Link className="back-link" href={localizedPath(locale, "/")}>
-                <span aria-hidden="true">←</span>
-                {isArabic ? "العودة إلى الصفحة الرئيسية" : "Back to homepage"}
-              </Link>
+              <Link className="back-link" href={localizedPath(locale, "/")}>{isArabic ? "العودة إلى الصفحة الرئيسية" : "Back to homepage"}</Link>
               <p className="eyebrow eyebrow-dark">{section.kicker}</p>
               <h1 className="display-title section-hero-title">{section.title}</h1>
               <p className="section-hero-description">{section.description}</p>
-            </div>
-            <div className="section-hero-signpost">
-              <div className="signpost-icon">
-                <SectionIcon name={section.id} />
+              <div className="section-hero-actions">
+                <a className="button button-dark" href={`#opportunities-${section.id}`}>{actions[0]}<ArrowIcon direction="right" /></a>
+                <a className="text-link text-link-dark" href={`#submission-choice-${section.id}`}>{actions[1]}<ArrowIcon /></a>
               </div>
-              <p className="signpost-label">{section.englishTitle}</p>
-              <p className="signpost-body">{section.intro}</p>
-              <a className="signpost-scroll" href="#section-path">
-                {isArabic ? "تابع القراءة" : "Keep reading"}
-                <ArrowIcon direction="right" />
-              </a>
             </div>
+            <div className="section-hero-signpost section-hero-signpost-compact"><SectionIcon name={section.id} /><span>{section.intro}</span></div>
           </div>
         </section>
-
-        <section className="section-block section-block-first" id="section-path">
-          <div className="section-heading-row section-heading-row-tight">
-            <div>
-              <p className="eyebrow eyebrow-dark">
-                {isArabic ? "ما الذي يتيحه هذا المسار" : "What this path makes possible"}
-              </p>
-              <h2 className="display-title section-title">
-                {isArabic ? "خطوة واضحة تبدأ من اهتمام حقيقي." : "A clear next step starts with a real interest."}
-              </h2>
-            </div>
-            <p className="section-lede">{section.intro}</p>
-          </div>
-
-          <div className="highlight-grid">
-            {section.highlights.map((highlight, index) => (
-              <article className="highlight-card" key={highlight.title}>
-                <span className="highlight-index">0{index + 1}</span>
-                <h3>{highlight.title}</h3>
-                <p>{highlight.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="process-section">
-          <div className="process-inner">
-            <div className="process-intro">
-              <p className="eyebrow eyebrow-light">{isArabic ? "طريقة عملية" : "A practical rhythm"}</p>
-              <h2 className="display-title process-title">
-                {isArabic ? "من الفضول إلى الاستمرار." : "From curiosity to continuity."}
-              </h2>
-            </div>
-            <ol className="process-list">
-              {section.steps.map((step, index) => (
-                <li className="process-item" key={step.title}>
-                  <span className="process-number">0{index + 1}</span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <OpportunityFeed data={opportunityFeed} locale={locale} section={section.id} />
-
-        <SubmissionChooser
-          configured={opportunityFeed.configured && opportunityFeed.ready}
-          locale={locale}
-          section={section.id}
-        />
-
-        <section className="section-closing">
-          <div className="section-closing-inner">
-            <p className="eyebrow eyebrow-dark">{section.englishTitle}</p>
-            <h2 className="display-title closing-title">{section.closingTitle}</h2>
-            <p className="closing-body">{section.closingBody}</p>
-            <div className="closing-actions">
-              <Link className="button button-dark" href={localizedPath(locale, "/")}>
-                {copy.hero.secondaryAction}
-                <ArrowIcon direction="right" />
-              </Link>
-              <Link className="text-link text-link-dark" href={localizedPath(locale, `/${alternateSectionId}`)}>
-                {isArabic ? "اكتشف مساراً آخر" : "Explore another path"}
-                <ArrowIcon />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <SubmissionChooser configured={opportunityFeed.configured && opportunityFeed.ready} locale={locale} section={section.id} />
       </main>
     </PublicShell>
   );
