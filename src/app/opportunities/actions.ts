@@ -271,12 +271,16 @@ export async function requestConnection(
 
   const { data: opportunity, error: opportunityError } = await context.supabase
     .from("opportunities")
-    .select("owner_user_id")
+    .select("owner_user_id, record_origin")
     .eq("id", opportunityId)
     .maybeSingle();
 
   if (opportunityError || !opportunity || opportunity.owner_user_id === context.user.id) {
     return { error: copy.status.generic };
+  }
+
+  if (opportunity.record_origin === "external_resource") {
+    return { error: copy.status.externalConnection };
   }
 
   const { error } = await context.supabase.from("connections").insert({

@@ -91,6 +91,7 @@ export type OpportunityCopy = {
     saved: string;
     removed: string;
     connectionSent: string;
+    externalConnection: string;
     connectionUpdated: string;
     outcomeUpdated: string;
     submitted: string;
@@ -197,6 +198,7 @@ const english: OpportunityCopy = {
     saved: "Saved to your workspace.",
     removed: "Removed from your workspace.",
     connectionSent: "Connection request sent.",
+    externalConnection: "External resources must be contacted through their source.",
     connectionUpdated: "Connection status updated.",
     outcomeUpdated: "Outcome status updated.",
     submitted: "Submitted for review.",
@@ -324,6 +326,7 @@ const arabic: OpportunityCopy = {
     saved: "تم الحفظ في مساحتك.",
     removed: "تمت الإزالة من مساحتك.",
     connectionSent: "تم إرسال طلب التواصل.",
+    externalConnection: "يجب التواصل مع الموارد الخارجية عبر مصدرها.",
     connectionUpdated: "تم تحديث حالة التواصل.",
     outcomeUpdated: "تم تحديث حالة النتيجة.",
     submitted: "تم الإرسال للمراجعة.",
