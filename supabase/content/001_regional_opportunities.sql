@@ -29,8 +29,11 @@ begin
     section_slug,
     record_kind,
     title,
+    title_ar,
     summary,
+    summary_ar,
     description,
+    description_ar,
     location_name,
     source_url,
     source_label,
@@ -40,14 +43,19 @@ begin
     owner_user_id,
     status,
     visibility,
-    deadline_at
+    deadline_at,
+    record_origin,
+    availability_type
   )
   select
     seed.section_slug,
     seed.record_kind,
-    seed.title,
+    btrim(split_part(seed.title, ' | ', 1)),
+    nullif(btrim(split_part(seed.title, ' | ', 2)), ''),
     seed.summary,
-    seed.description,
+    nullif(left(btrim(split_part(seed.description, ' Arabic: ', 2)), 500), ''),
+    nullif(btrim(split_part(split_part(seed.description, ' Arabic: ', 1), 'English: ', 2)), ''),
+    nullif(btrim(split_part(seed.description, ' Arabic: ', 2)), ''),
     seed.location_name,
     seed.source_url,
     seed.source_label,
@@ -57,7 +65,15 @@ begin
     v_moderator_id,
     'published',
     'public',
-    seed.deadline_at
+    seed.deadline_at,
+    'external_resource',
+    case
+      when seed.source_url like '%volunteers.ae/%' then 'time_bounded'
+      when seed.source_url like '%liwa-international-festival-2027%' then 'seasonal'
+      when seed.source_url like '%liwa-dates-festival%' then 'seasonal'
+      when seed.source_url like '%youth-council-organises-first-youth-circle%' then 'historical'
+      else 'ongoing'
+    end
   from (
     values
       (
@@ -219,7 +235,7 @@ begin
     select 1
     from public.opportunities as existing
     where existing.source_url = seed.source_url
-      and existing.title = seed.title
+      and existing.title in (seed.title, btrim(split_part(seed.title, ' | ', 1)))
   );
 
   insert into public.opportunity_topics (opportunity_id, topic_slug)

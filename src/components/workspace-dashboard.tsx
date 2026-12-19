@@ -93,7 +93,13 @@ export function WorkspaceDashboard({
                 <p className="record-kind">{copy.labels.opportunityKinds[item.recordKind]}</p>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
-                <OpportunityActions locale={locale} opportunityId={item.id} saved />
+                <OpportunityActions
+                  locale={locale}
+                  opportunityId={item.id}
+                  recordOrigin={item.recordOrigin}
+                  saved
+                  sourceUrl={item.sourceUrl}
+                />
               </article>
             ))}
           </div>
@@ -115,7 +121,13 @@ export function WorkspaceDashboard({
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
                 <p className="workspace-reason"><strong>{copy.workspace.reason}:</strong> {item.reason}</p>
-                <OpportunityActions locale={locale} opportunityId={item.id} saved={item.saved} />
+                <OpportunityActions
+                  locale={locale}
+                  opportunityId={item.id}
+                  recordOrigin={item.recordOrigin}
+                  saved={item.saved}
+                  sourceUrl={item.sourceUrl}
+                />
               </article>
             ))}
           </div>

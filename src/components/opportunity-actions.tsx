@@ -12,6 +12,7 @@ import {
 } from "@/app/opportunities/actions";
 import { getOpportunityCopy } from "@/lib/opportunities/content";
 import type { Locale } from "@/lib/content";
+import type { OpportunityOrigin } from "@/lib/opportunities/types";
 
 const initialState: OpportunityActionState = {};
 
@@ -29,10 +30,14 @@ export function OpportunityActions({
   locale,
   opportunityId,
   saved,
+  recordOrigin,
+  sourceUrl,
 }: {
   locale: Locale;
   opportunityId: string;
   saved: boolean;
+  recordOrigin: OpportunityOrigin;
+  sourceUrl: string;
 }) {
   const copy = getOpportunityCopy(locale);
   const [saveState, saveAction] = useActionState(
@@ -54,11 +59,17 @@ export function OpportunityActions({
         <input name="opportunityId" type="hidden" value={opportunityId} />
         <ActionButton label={saveState.message ?? (saved ? copy.feed.remove : copy.feed.save)} />
       </form>
-      <form action={connectionAction}>
-        <input name="locale" type="hidden" value={locale} />
-        <input name="opportunityId" type="hidden" value={opportunityId} />
-        <ActionButton label={connectionState.message ?? copy.feed.connect} />
-      </form>
+      {recordOrigin === "external_resource" ? (
+        <Link className="button button-small button-outline" href={sourceUrl} rel="noreferrer" target="_blank">
+          {copy.feed.visitSource}
+        </Link>
+      ) : (
+        <form action={connectionAction}>
+          <input name="locale" type="hidden" value={locale} />
+          <input name="opportunityId" type="hidden" value={opportunityId} />
+          <ActionButton label={connectionState.message ?? copy.feed.connect} />
+        </form>
+      )}
       {(saveState.error || connectionState.error) ? (
         <p className="action-feedback" role="alert">
           {saveState.error ?? connectionState.error}

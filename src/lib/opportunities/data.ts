@@ -1,6 +1,6 @@
 import "server-only";
 
-import { isSectionId, type SectionId } from "@/lib/content";
+import { isSectionId, type Locale, type SectionId } from "@/lib/content";
 import { hasSupabasePublicEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -9,6 +9,10 @@ import {
   type DemandSummary,
   type OpportunityFeed,
   type OpportunityKind,
+  type OpportunityOrigin,
+  opportunityOrigins,
+  type AvailabilityType,
+  availabilityTypes,
   type PublicOpportunity,
   type SignalKind,
   type WorkspaceConnection,
@@ -25,8 +29,11 @@ type OpportunityRow = {
   section_slug: string;
   record_kind: string;
   title: string;
+  title_ar: string | null;
   summary: string;
+  summary_ar: string | null;
   description: string | null;
+  description_ar: string | null;
   location_name: string | null;
   source_url: string | null;
   source_label: string | null;
@@ -34,6 +41,8 @@ type OpportunityRow = {
   deadline_at: string | null;
   deliverables: string | null;
   acceptance_criteria: string | null;
+  record_origin: string;
+  availability_type: string;
   created_at: string;
 };
 
@@ -73,6 +82,7 @@ type OutcomeRow = {
 type OpportunityLabelRow = {
   id: string;
   title: string;
+  title_ar: string | null;
   section_slug: string;
 };
 
@@ -92,7 +102,7 @@ type ModerationDemandRow = {
 };
 
 const publicOpportunityColumns =
-  "id, section_slug, record_kind, title, summary, description, location_name, source_url, source_label, verified_at, deadline_at, deliverables, acceptance_criteria, created_at";
+  "id, section_slug, record_kind, title, title_ar, summary, summary_ar, description, description_ar, location_name, source_url, source_label, verified_at, deadline_at, deliverables, acceptance_criteria, record_origin, availability_type, created_at";
 
 function emptyWorkspace(configured: boolean): WorkspaceData {
   return {
@@ -113,7 +123,7 @@ function emptyWorkspace(configured: boolean): WorkspaceData {
   };
 }
 
-function parseOpportunity(row: OpportunityRow, saved = false): PublicOpportunity | null {
+function parseOpportunity(row: OpportunityRow, locale: Locale, saved = false): PublicOpportunity | null {
   if (
     !isSectionId(row.section_slug) ||
     !opportunityKinds.includes(row.record_kind as OpportunityKind) ||
@@ -124,13 +134,26 @@ function parseOpportunity(row: OpportunityRow, saved = false): PublicOpportunity
     return null;
   }
 
+  const recordOrigin = opportunityOrigins.includes(row.record_origin as OpportunityOrigin)
+    ? (row.record_origin as OpportunityOrigin)
+    : "user_submitted";
+  const availabilityType = availabilityTypes.includes(row.availability_type as AvailabilityType)
+    ? (row.availability_type as AvailabilityType)
+    : "ongoing";
+  const isArabic = locale === "ar";
+
   return {
     id: row.id,
     sectionSlug: row.section_slug,
     recordKind: row.record_kind as OpportunityKind,
-    title: row.title,
-    summary: row.summary,
-    description: row.description,
+    recordOrigin,
+    availabilityType,
+    title: isArabic ? row.title_ar ?? row.title : row.title,
+    summary: isArabic && recordOrigin === "external_resource" ? row.summary_ar ?? "" : row.summary,
+    description: isArabic ? row.description_ar ?? null : row.description,
+    titleAr: row.title_ar,
+    summaryAr: row.summary_ar,
+    descriptionAr: row.description_ar,
     locationName: row.location_name,
     sourceUrl: row.source_url,
     sourceLabel: row.source_label,
@@ -177,6 +200,7 @@ async function getOpportunityRows(
 
 export async function getPublishedOpportunities(
   section: SectionId,
+  locale: Locale = "en",
 ): Promise<OpportunityFeed> {
   const result = await getOpportunityRows(section);
 
@@ -217,7 +241,7 @@ export async function getPublishedOpportunities(
     configured: true,
     ready: true,
     items: result.rows
-      .map((row) => parseOpportunity(row, savedIds.has(row.id)))
+      .map((row) => parseOpportunity(row, locale, savedIds.has(row.id)))
       .filter((row): row is PublicOpportunity => row !== null),
   };
 }
@@ -280,6 +304,7 @@ function recommendationReason(
 async function getRecommendations(
   supabase: Awaited<ReturnType<typeof createClient>>,
   interests: string[],
+  locale: Locale,
 ): Promise<Array<PublicOpportunity & { reason: string }>> {
   const { data, error } = await supabase
     .from("opportunities")
@@ -294,7 +319,7 @@ async function getRecommendations(
 
   const rows = (data ?? []) as OpportunityRow[];
   const opportunities = rows
-    .map((row) => parseOpportunity(row))
+    .map((row) => parseOpportunity(row, locale))
     .filter((row): row is PublicOpportunity => row !== null);
   const normalizedInterests = interests.map((interest) => interest.toLowerCase());
   const topicByOpportunity = new Map<string, string[]>();
@@ -338,7 +363,7 @@ async function getRecommendations(
     .map(({ opportunity, reason }) => ({ ...opportunity, reason }));
 }
 
-export async function getWorkspaceData(): Promise<WorkspaceData> {
+export async function getWorkspaceData(locale: Locale = "en"): Promise<WorkspaceData> {
   if (!hasSupabasePublicEnv()) {
     return emptyWorkspace(false);
   }
@@ -422,7 +447,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
         .in("id", savedIds)
         .order("created_at", { ascending: false });
       saved = ((savedRows ?? []) as OpportunityRow[])
-        .map((row) => parseOpportunity(row, true))
+        .map((row) => parseOpportunity(row, locale, true))
         .filter((row): row is PublicOpportunity => row !== null);
     }
 
@@ -480,7 +505,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
     if (relatedOpportunityIds.length > 0) {
       const { data: labelRows } = await supabase
         .from("opportunities")
-        .select("id, title, section_slug")
+        .select("id, title, title_ar, section_slug")
         .in("id", relatedOpportunityIds);
       ((labelRows ?? []) as OpportunityLabelRow[]).forEach((row) => {
         opportunityLabels.set(row.id, row);
@@ -489,11 +514,20 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
 
     connections.forEach((connection) => {
       const label = opportunityLabels.get(connection.opportunityId);
-      connection.opportunityTitle = label?.title ?? null;
+      connection.opportunityTitle = label
+        ? locale === "ar"
+          ? label.title_ar ?? label.title
+          : label.title
+        : null;
       connection.opportunitySection = label && isSectionId(label.section_slug) ? label.section_slug : null;
     });
     outcomes.forEach((outcome) => {
-      outcome.opportunityTitle = opportunityLabels.get(outcome.opportunityId)?.title ?? null;
+      const label = opportunityLabels.get(outcome.opportunityId);
+      outcome.opportunityTitle = label
+        ? locale === "ar"
+          ? label.title_ar ?? label.title
+          : label.title
+        : null;
     });
     const ready =
       !profileResult.error &&
@@ -517,7 +551,7 @@ export async function getWorkspaceData(): Promise<WorkspaceData> {
       ),
       interests,
       saved,
-      recommendations: await getRecommendations(supabase, interests),
+      recommendations: await getRecommendations(supabase, interests, locale),
       demandSummary,
       demands,
       connections,

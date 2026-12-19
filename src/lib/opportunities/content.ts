@@ -2,6 +2,7 @@ import type { Locale, SectionId } from "@/lib/content";
 import type {
   ConnectionStatus,
   OpportunityKind,
+  AvailabilityType,
   OutcomeStatus,
   SignalKind,
 } from "@/lib/opportunities/types";
@@ -25,6 +26,11 @@ export type OpportunityCopy = {
     signIn: string;
     signInToAct: string;
     requestSent: string;
+    details: string;
+    externalResource: string;
+    communityOpportunity: string;
+    visitSource: string;
+    availability: Record<AvailabilityType, string>;
   };
   submission: {
     eyebrow: string;
@@ -120,6 +126,16 @@ const english: OpportunityCopy = {
     signIn: "Sign in to save or connect",
     signInToAct: "Sign in to take this next step.",
     requestSent: "Connection requested.",
+    details: "Read details",
+    externalResource: "External resource",
+    communityOpportunity: "Community opportunity",
+    visitSource: "Visit source",
+    availability: {
+      ongoing: "Ongoing",
+      seasonal: "Seasonal",
+      historical: "Historical",
+      time_bounded: "Currently time-bound",
+    },
   },
   submission: {
     eyebrow: "Leave a useful trace",
@@ -238,6 +254,16 @@ const arabic: OpportunityCopy = {
     signIn: "سجّل الدخول للحفظ أو التواصل",
     signInToAct: "سجّل الدخول لاتخاذ هذه الخطوة.",
     requestSent: "تم إرسال طلب التواصل.",
+    details: "اقرأ التفاصيل",
+    externalResource: "مورد خارجي",
+    communityOpportunity: "فرصة مجتمعية",
+    visitSource: "زيارة المصدر",
+    availability: {
+      ongoing: "مستمر",
+      seasonal: "موسمي",
+      historical: "سجل تاريخي",
+      time_bounded: "متاح لفترة محددة",
+    },
   },
   submission: {
     eyebrow: "اترك أثراً مفيداً",

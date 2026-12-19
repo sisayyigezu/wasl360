@@ -21,7 +21,7 @@ export async function PublicSectionPage({
 }) {
   const copy = getHomeCopy(locale);
   const alternateSectionId = section.id === "shop-explore" ? "learn-share" : "shop-explore";
-  const opportunityFeed = await getPublishedOpportunities(section.id);
+  const opportunityFeed = await getPublishedOpportunities(section.id, locale);
 
   return (
     <PublicShell activeSection={section.id} locale={locale}>

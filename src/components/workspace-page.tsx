@@ -30,7 +30,7 @@ export async function WorkspacePage({ locale }: { locale: Locale }) {
     return <SignInUnavailable locale={locale} />;
   }
 
-  const data = await getWorkspaceData();
+  const data = await getWorkspaceData(locale);
 
   if (!data.authenticated) {
     const signInPath = `${localizedPath(locale, "/sign-in")}?next=${encodeURIComponent(

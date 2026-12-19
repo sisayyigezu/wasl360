@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { OpportunityActions } from "@/components/opportunity-actions";
+import { SectionIcon } from "@/components/section-icon";
 import { getOpportunityCopy } from "@/lib/opportunities/content";
 import type { Locale, SectionId } from "@/lib/content";
 import type { OpportunityFeed as OpportunityFeedData, PublicOpportunity } from "@/lib/opportunities/types";
@@ -17,41 +18,62 @@ function formatDate(value: string, locale: Locale): string {
 
 function OpportunityCard({ item, locale }: { item: PublicOpportunity; locale: Locale }) {
   const copy = getOpportunityCopy(locale);
+  const originLabel =
+    item.recordOrigin === "external_resource" ? copy.feed.externalResource : copy.feed.communityOpportunity;
 
   return (
     <article className="opportunity-card">
       <div className="opportunity-card-topline">
-        <span className="record-kind">{copy.labels.opportunityKinds[item.recordKind]}</span>
-        <span className="verified-label">
-          <span aria-hidden="true" className="status-dot" />
-          {copy.feed.verified} · {formatDate(item.verifiedAt, locale)}
+        <div className="opportunity-card-category">
+          <span className="opportunity-card-icon">
+            <SectionIcon name={item.sectionSlug} />
+          </span>
+          <span className="record-kind">{copy.labels.opportunityKinds[item.recordKind]}</span>
+        </div>
+        <span className="opportunity-availability">
+          {copy.feed.availability[item.availabilityType]}
         </span>
       </div>
       <h3>{item.title}</h3>
-      <p className="opportunity-summary">{item.summary}</p>
-      {item.description ? <p className="opportunity-description">{item.description}</p> : null}
-      <dl className="opportunity-meta">
-        {item.locationName ? (
+      {item.summary ? <p className="opportunity-summary">{item.summary}</p> : null}
+      <details className="opportunity-details">
+        <summary>{copy.feed.details}</summary>
+        {item.description ? <p className="opportunity-description">{item.description}</p> : null}
+        <dl className="opportunity-meta">
+          {item.locationName ? (
+            <div>
+              <dt>{copy.feed.location}</dt>
+              <dd>{item.locationName}</dd>
+            </div>
+          ) : null}
+          {item.deadlineAt ? (
+            <div>
+              <dt>{copy.feed.deadline}</dt>
+              <dd>{formatDate(item.deadlineAt, locale)}</dd>
+            </div>
+          ) : null}
           <div>
-            <dt>{copy.feed.location}</dt>
-            <dd>{item.locationName}</dd>
+            <dt>{copy.feed.verified}</dt>
+            <dd>{formatDate(item.verifiedAt, locale)}</dd>
           </div>
-        ) : null}
-        {item.deadlineAt ? (
-          <div>
-            <dt>{copy.feed.deadline}</dt>
-            <dd>{formatDate(item.deadlineAt, locale)}</dd>
-          </div>
-        ) : null}
-      </dl>
+        </dl>
+      </details>
       <div className="opportunity-source">
-        <span>{copy.feed.source}</span>
+        <span>
+          {originLabel} · {copy.feed.source}
+        </span>
         <Link href={item.sourceUrl} rel="noreferrer" target="_blank">
           {item.sourceLabel}
           <span aria-hidden="true"> ↗</span>
         </Link>
       </div>
-      <OpportunityActions locale={locale} opportunityId={item.id} saved={item.saved} />
+      <OpportunityActions
+        locale={locale}
+        opportunityId={item.id}
+        recordOrigin={item.recordOrigin}
+        saved={item.saved}
+        sourceUrl={item.sourceUrl}
+      />
     </article>
   );
 }

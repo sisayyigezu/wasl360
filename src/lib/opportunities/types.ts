@@ -8,6 +8,12 @@ export const opportunityKinds = [
 ] as const;
 export type OpportunityKind = (typeof opportunityKinds)[number];
 
+export const opportunityOrigins = ["external_resource", "user_submitted"] as const;
+export type OpportunityOrigin = (typeof opportunityOrigins)[number];
+
+export const availabilityTypes = ["ongoing", "seasonal", "historical", "time_bounded"] as const;
+export type AvailabilityType = (typeof availabilityTypes)[number];
+
 export const signalKinds = [
   "interest",
   "need",
@@ -39,9 +45,14 @@ export type PublicOpportunity = {
   id: string;
   sectionSlug: SectionId;
   recordKind: OpportunityKind;
+  recordOrigin: OpportunityOrigin;
+  availabilityType: AvailabilityType;
   title: string;
   summary: string;
   description: string | null;
+  titleAr: string | null;
+  summaryAr: string | null;
+  descriptionAr: string | null;
   locationName: string | null;
   sourceUrl: string;
   sourceLabel: string;
