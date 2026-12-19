@@ -349,10 +349,10 @@ a {
 }
 
 .hero-title {
-  max-width: 630px;
+  max-width: 540px;
   margin-top: 1.4rem;
   color: var(--ivory);
-  font-size: clamp(3.6rem, 7vw, 7.35rem);
+  font-size: clamp(3.6rem, 6.2vw, 6.4rem);
 }
 
 .hero-description {
