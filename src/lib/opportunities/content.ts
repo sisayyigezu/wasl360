@@ -56,17 +56,20 @@ export type OpportunityCopy = {
     saved: string;
     recommendations: string;
     demands: string;
+    opportunityPosts: string;
     connections: string;
     outcomes: string;
     sharedPatterns: string;
     noSaved: string;
     noRecommendations: string;
     noDemands: string;
+    noOpportunityPosts: string;
     noConnections: string;
     noOutcomes: string;
     noSharedPatterns: string;
     sharedCount: string;
     status: string;
+    publicationStatus: string;
     submitted: string;
     requested: string;
     respond: string;
@@ -167,17 +170,20 @@ const english: OpportunityCopy = {
     saved: "Saved opportunities",
     recommendations: "Grounded recommendations",
     demands: "Your submissions",
+    opportunityPosts: "Your opportunity posts",
     connections: "Your connections",
     outcomes: "Outcome tracking",
     sharedPatterns: "Shared demand patterns",
     noSaved: "You have not saved a verified opportunity yet.",
     noRecommendations: "Complete your profile or return when more verified records are available.",
     noDemands: "Your submitted needs, offers and experiences will appear here.",
+    noOpportunityPosts: "Your opportunity posts will appear here after you submit them.",
     noConnections: "Connection requests and responses will appear here.",
     noOutcomes: "Confirmed outcomes begin after an accepted connection has a bounded next step.",
     noSharedPatterns: "No recurring published signal has reached the privacy threshold yet.",
     sharedCount: "published signals",
     status: "Status",
+    publicationStatus: "Publication status",
     submitted: "Submitted",
     requested: "Requested",
     respond: "Respond",
@@ -300,17 +306,20 @@ const arabic: OpportunityCopy = {
     saved: "الفرص المحفوظة",
     recommendations: "توصيات مستندة إلى بيانات",
     demands: "مشاركاتك",
+    opportunityPosts: "فرصك المنشورة",
     connections: "اتصالاتك",
     outcomes: "تتبع النتائج",
     sharedPatterns: "أنماط الاهتمام المشتركة",
     noSaved: "لم تحفظ فرصة موثقة بعد.",
     noRecommendations: "أكمل ملفك الشخصي أو عد عندما تتوفر سجلات موثقة أخرى.",
     noDemands: "ستظهر حاجاتك وعروضك وتجاربك المرسلة هنا.",
+    noOpportunityPosts: "ستظهر فرصك هنا بعد إرسالها للمراجعة.",
     noConnections: "ستظهر طلبات التواصل والردود هنا.",
     noOutcomes: "تبدأ النتائج المؤكدة بعد قبول التواصل وتحديد خطوة تالية واضحة.",
     noSharedPatterns: "لم تصل أي إشارة منشورة متكررة إلى حد الخصوصية بعد.",
     sharedCount: "إشارات منشورة",
     status: "الحالة",
+    publicationStatus: "حالة النشر",
     submitted: "تم الإرسال",
     requested: "تم الطلب",
     respond: "الرد",

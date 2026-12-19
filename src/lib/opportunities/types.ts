@@ -89,6 +89,17 @@ export type WorkspaceDemand = {
   createdAt: string;
 };
 
+export type WorkspaceSubmission = {
+  id: string;
+  sectionSlug: SectionId;
+  recordKind: OpportunityKind;
+  title: string;
+  summary: string;
+  description: string | null;
+  status: "draft" | "pending_review" | "published" | "archived" | "completed";
+  createdAt: string;
+};
+
 export type WorkspaceConnection = {
   id: string;
   opportunityId: string;
@@ -126,6 +137,7 @@ export type WorkspaceData = {
   recommendations: Array<WorkspaceOpportunity & { reason: string }>;
   demandSummary: DemandSummary[];
   demands: WorkspaceDemand[];
+  submissions: WorkspaceSubmission[];
   connections: WorkspaceConnection[];
   outcomes: WorkspaceOutcome[];
 };

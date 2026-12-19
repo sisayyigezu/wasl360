@@ -203,6 +203,33 @@ export function WorkspaceDashboard({
         )}
       </section>
 
+      <section className="workspace-section" aria-labelledby="workspace-opportunity-posts-title">
+        <div className="workspace-section-heading">
+          <p className="panel-label">{copy.workspace.opportunityPosts}</p>
+          <h2 id="workspace-opportunity-posts-title">{copy.workspace.opportunityPosts}</h2>
+        </div>
+        {data.submissions.length === 0 ? (
+          <WorkspaceEmpty>{copy.workspace.noOpportunityPosts}</WorkspaceEmpty>
+        ) : (
+          <div className="workspace-record-list">
+            {data.submissions.map((submission) => (
+              <article className="workspace-record workspace-record-row" key={submission.id}>
+                <div>
+                  <p className="record-kind">{copy.labels.opportunityKinds[submission.recordKind]}</p>
+                  <h3>{submission.title}</h3>
+                  <p>{submission.summary}</p>
+                  {submission.description ? <p>{submission.description}</p> : null}
+                </div>
+                <p className="workspace-status">
+                  <strong>{copy.workspace.publicationStatus}:</strong>{" "}
+                  {submission.status.replace("_", " ")}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="workspace-section" aria-labelledby="workspace-patterns-title">
         <div className="workspace-section-heading">
           <p className="panel-label">{copy.workspace.sharedPatterns}</p>

@@ -18,6 +18,7 @@ import {
   type WorkspaceConnection,
   type WorkspaceData,
   type WorkspaceDemand,
+  type WorkspaceSubmission,
   type WorkspaceOutcome,
   type ModerationData,
   type ModerationDemand,
@@ -118,6 +119,7 @@ function emptyWorkspace(configured: boolean): WorkspaceData {
     recommendations: [],
     demandSummary: [],
     demands: [],
+    submissions: [],
     connections: [],
     outcomes: [],
   };
@@ -286,24 +288,31 @@ export async function getPublicDemandSummary(): Promise<{
   }
 }
 
-function recommendationReason(
-  opportunity: PublicOpportunity,
-  interests: string[],
-  topics: string[] = [],
-): string {
-  const normalizedText = `${opportunity.title} ${opportunity.summary}`.toLowerCase();
-  const matchedInterest = interests.find(
-    (interest) => topics.includes(interest) || normalizedText.includes(interest),
-  );
+function normalizeTopic(value: string): string {
+  return value.trim().toLowerCase().replace(/[_\s]+/g, "-");
+}
 
-  return matchedInterest
-    ? `Matches your interest in ${matchedInterest}.`
-    : "A recently verified opportunity to explore.";
+function topicTokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .split(/[^a-z0-9\u0600-\u06ff]+/)
+    .map((token) => token.trim())
+    .filter((token) => token.length >= 4);
+}
+
+function recommendationReason(matches: string[]): string {
+  const uniqueMatches = Array.from(new Set(matches)).slice(0, 2);
+  return uniqueMatches.length > 0
+    ? `Relevant to ${uniqueMatches.join(" and ")}.`
+    : "";
 }
 
 async function getRecommendations(
   supabase: Awaited<ReturnType<typeof createClient>>,
   interests: string[],
+  categories: string[],
+  savedIds: string[],
+  submittedSignals: DemandRow[],
   locale: Locale,
 ): Promise<Array<PublicOpportunity & { reason: string }>> {
   const { data, error } = await supabase
@@ -321,7 +330,9 @@ async function getRecommendations(
   const opportunities = rows
     .map((row) => parseOpportunity(row, locale))
     .filter((row): row is PublicOpportunity => row !== null);
-  const normalizedInterests = interests.map((interest) => interest.toLowerCase());
+  const normalizedInterests = interests.map(normalizeTopic);
+  const normalizedCategories = categories.map(normalizeTopic);
+  const savedTopicSet = new Set<string>();
   const topicByOpportunity = new Map<string, string[]>();
 
   if (opportunities.length > 0) {
@@ -334,26 +345,53 @@ async function getRecommendations(
       );
     ((topicRows ?? []) as Array<{ opportunity_id: string; topic_slug: string }>).forEach((row) => {
       const current = topicByOpportunity.get(row.opportunity_id) ?? [];
-      current.push(row.topic_slug);
+      current.push(normalizeTopic(row.topic_slug));
       topicByOpportunity.set(row.opportunity_id, current);
+      if (savedIds.includes(row.opportunity_id)) savedTopicSet.add(normalizeTopic(row.topic_slug));
     });
   }
+
+  const signalTokens = submittedSignals.flatMap((signal) => [signal.title, signal.body].flatMap(topicTokens));
+  const signalTokenSet = new Set(signalTokens);
 
   return opportunities
     .map((opportunity) => {
       const text = `${opportunity.title} ${opportunity.summary}`.toLowerCase();
       const topics = topicByOpportunity.get(opportunity.id) ?? [];
-      const score = normalizedInterests.reduce(
-        (total, interest) => total + (topics.includes(interest) ? 4 : text.includes(interest) ? 2 : 0),
-        0,
-      );
+      const matches: string[] = [];
+      let score = 0;
+      normalizedInterests.forEach((interest) => {
+        if (topics.includes(interest) || text.includes(interest)) {
+          score += topics.includes(interest) ? 5 : 2;
+          matches.push(`your interest in ${interest}`);
+        }
+      });
+      normalizedCategories.forEach((category) => {
+        if (topics.includes(category) || text.includes(category)) {
+          score += topics.includes(category) ? 4 : 1;
+          matches.push(`your ${category} profile`);
+        }
+      });
+      topics.forEach((topic) => {
+        if (savedTopicSet.has(topic)) {
+          score += 4;
+          matches.push(`saved topics like ${topic}`);
+        }
+      });
+      topicTokens(`${opportunity.title} ${opportunity.summary}`).forEach((token) => {
+        if (signalTokenSet.has(token)) {
+          score += 2;
+          matches.push(`your submitted ${token} signal`);
+        }
+      });
 
       return {
         opportunity,
         score,
-        reason: recommendationReason(opportunity, normalizedInterests, topics),
+        reason: recommendationReason(matches),
       };
     })
+    .filter(({ score }) => score > 0)
     .sort(
       (a, b) =>
         b.score - a.score ||
@@ -377,7 +415,7 @@ export async function getWorkspaceData(locale: Locale = "en"): Promise<Workspace
     }
 
     const userId = userData.user.id;
-    const [profileResult, categoryResult, interestResult, savedResult, demandSummaryResult, demandResult, connectionResult, outcomeResult] =
+    const [profileResult, categoryResult, interestResult, savedResult, demandSummaryResult, demandResult, ownOpportunityResult, connectionResult, outcomeResult] =
       await Promise.all([
         supabase
           .from("profiles")
@@ -400,6 +438,11 @@ export async function getWorkspaceData(locale: Locale = "en"): Promise<Workspace
         supabase
           .from("demand_signals")
           .select("id, section_slug, signal_kind, title, body, consent_to_contact, status, created_at")
+          .eq("created_by", userId)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("opportunities")
+          .select("id, section_slug, record_kind, title, summary, description, status, created_at")
           .eq("created_by", userId)
           .order("created_at", { ascending: false }),
         supabase
@@ -468,6 +511,29 @@ export async function getWorkspaceData(locale: Locale = "en"): Promise<Workspace
           createdAt: row.created_at,
         }),
       );
+    const submissions = ((ownOpportunityResult.data ?? []) as Array<{
+      id: string;
+      section_slug: string;
+      record_kind: string;
+      title: string;
+      summary: string;
+      description: string | null;
+      status: WorkspaceSubmission["status"];
+      created_at: string;
+    }>).filter(
+      (row) => isSectionId(row.section_slug) && opportunityKinds.includes(row.record_kind as OpportunityKind),
+    ).map(
+      (row): WorkspaceSubmission => ({
+        id: row.id,
+        sectionSlug: row.section_slug as SectionId,
+        recordKind: row.record_kind as OpportunityKind,
+        title: row.title,
+        summary: row.summary,
+        description: row.description,
+        status: row.status,
+        createdAt: row.created_at,
+      }),
+    );
     const connections = ((connectionResult.data ?? []) as ConnectionRow[]).map(
       (row): WorkspaceConnection => ({
         id: row.id,
@@ -536,6 +602,7 @@ export async function getWorkspaceData(locale: Locale = "en"): Promise<Workspace
       !savedResult.error &&
       !demandSummaryResult.error &&
       !demandResult.error &&
+      !ownOpportunityResult.error &&
       !connectionResult.error &&
       !outcomeResult.error;
 
@@ -551,9 +618,17 @@ export async function getWorkspaceData(locale: Locale = "en"): Promise<Workspace
       ),
       interests,
       saved,
-      recommendations: await getRecommendations(supabase, interests, locale),
+      recommendations: await getRecommendations(
+        supabase,
+        interests,
+        ((categoryResult.data ?? []) as Array<{ category_slug: string }>).map((row) => row.category_slug),
+        savedIds,
+        (demandResult.data ?? []) as DemandRow[],
+        locale,
+      ),
       demandSummary,
       demands,
+      submissions,
       connections,
       outcomes,
     };
