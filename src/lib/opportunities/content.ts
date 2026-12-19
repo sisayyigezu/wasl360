@@ -139,25 +139,24 @@ const english: OpportunityCopy = {
     },
   },
   submission: {
-    eyebrow: "Leave a useful trace",
-    title: "Share a real need, offer or experience.",
-    description:
-      "Submissions stay pending until an authorized moderator reviews the context and source. Nothing is presented as verified automatically.",
-    kind: "Record type",
+    eyebrow: "Share something useful",
+    title: "What would you like to add?",
+    description: "Choose a way to contribute. A moderator reviews submissions before they appear publicly.",
+    kind: "What kind of opportunity is this?",
     signalKind: "What are you sharing?",
-    titleLabel: "Short title",
-    summary: "Summary",
-    body: "Details",
-    topics: "Topics",
+    titleLabel: "Give it a short title",
+    summary: "One-line summary",
+    body: "Tell people what matters",
+    topics: "Related topics",
     sourceUrl: "Source URL (optional)",
     sourceLabel: "Source name (optional)",
     consent: "I consent to a relevant person contacting me about this submission.",
-    submitOpportunity: "Submit an opportunity",
-    submitSignal: "Share a signal",
+    submitOpportunity: "Post opportunity",
+    submitSignal: "Share interest or idea",
     pending: "Submitting…",
     submitted: "Submitted for review.",
     signIn: "Sign in to share",
-    note: "Use your own words. Add a public source when one exists; moderators will verify it before publication.",
+    note: "A moderator reviews this before it appears publicly.",
   },
   workspace: {
     saved: "Saved opportunities",
@@ -383,4 +382,88 @@ export function getSectionSubmissionDefaults(section: SectionId): {
     case "build-collaborate":
       return { opportunityKind: "collaboration", signalKind: "offer" };
   }
+}
+
+export type SectionSubmissionCopy = {
+  signalTitle: string;
+  signalDescription: string;
+  signalExample: string;
+  opportunityTitle: string;
+  opportunityDescription: string;
+  opportunityExample: string;
+};
+
+const sectionSubmissionCopy: Record<Locale, Record<SectionId, SectionSubmissionCopy>> = {
+  en: {
+    "shop-explore": {
+      signalTitle: "Share an interest or idea",
+      signalDescription: "Tell us what you would like to buy, try or see made locally.",
+      signalExample: "Example: I would buy locally made date gift boxes after the festival.",
+      opportunityTitle: "Post an opportunity",
+      opportunityDescription: "Share a product, service or producer that visitors could discover.",
+      opportunityExample: "Example: A family farm offering pre-booked date-palm visits.",
+    },
+    "learn-share": {
+      signalTitle: "Share an interest or idea",
+      signalDescription: "Share a question, experience or skill that could help someone learn.",
+      signalExample: "Example: I want a practical workshop on pricing handmade products.",
+      opportunityTitle: "Post an opportunity",
+      opportunityDescription: "Recommend a useful learning resource, workshop or knowledge exchange.",
+      opportunityExample: "Example: A business mentor offering a short market-readiness session.",
+    },
+    "culture-community": {
+      signalTitle: "Share an interest or idea",
+      signalDescription: "Tell us about a story, tradition or community activity you would value.",
+      signalExample: "Example: I would join a small group learning about local palm crafts.",
+      opportunityTitle: "Post an opportunity",
+      opportunityDescription: "Share a cultural activity, heritage resource or community invitation.",
+      opportunityExample: "Example: A heritage demonstration with a clear public source.",
+    },
+    "build-collaborate": {
+      signalTitle: "Share an interest or idea",
+      signalDescription: "Describe a need, resource or practical skill that could lead to collaboration.",
+      signalExample: "Example: I can help a local producer photograph products for an online shop.",
+      opportunityTitle: "Post an opportunity",
+      opportunityDescription: "Share a bounded project, partnership route or volunteer opportunity.",
+      opportunityExample: "Example: A two-day visitor-hosting role with confirmed dates and duties.",
+    },
+  },
+  ar: {
+    "shop-explore": {
+      signalTitle: "شارك اهتماماً أو فكرة",
+      signalDescription: "أخبرنا بما ترغب في شرائه أو تجربته أو رؤيته مصنوعاً محلياً.",
+      signalExample: "مثال: سأشتري علب هدايا من التمور المحلية بعد المهرجان.",
+      opportunityTitle: "انشر فرصة",
+      opportunityDescription: "شارك منتجاً أو خدمة أو منتجاً محلياً يمكن للزوار اكتشافه.",
+      opportunityExample: "مثال: مزرعة عائلية تقدم زيارات محجوزة للنخيل.",
+    },
+    "learn-share": {
+      signalTitle: "شارك اهتماماً أو فكرة",
+      signalDescription: "شارك سؤالاً أو تجربة أو مهارة قد تساعد شخصاً آخر على التعلم.",
+      signalExample: "مثال: أبحث عن ورشة عملية حول تسعير المنتجات اليدوية.",
+      opportunityTitle: "انشر فرصة",
+      opportunityDescription: "شارك مورداً تعليمياً أو ورشة أو مساحة لتبادل المعرفة.",
+      opportunityExample: "مثال: مرشد أعمال يقدم جلسة قصيرة حول جاهزية السوق.",
+    },
+    "culture-community": {
+      signalTitle: "شارك اهتماماً أو فكرة",
+      signalDescription: "أخبرنا عن قصة أو تقليد أو نشاط مجتمعي يهمك.",
+      signalExample: "مثال: أرغب في تعلم حرفة من سعف النخيل مع مجموعة صغيرة.",
+      opportunityTitle: "انشر فرصة",
+      opportunityDescription: "شارك نشاطاً ثقافياً أو مورداً تراثياً أو دعوة مجتمعية.",
+      opportunityExample: "مثال: عرض تراثي له مصدر عام واضح.",
+    },
+    "build-collaborate": {
+      signalTitle: "شارك اهتماماً أو فكرة",
+      signalDescription: "صف حاجة أو مورداً أو مهارة عملية يمكن أن تقود إلى تعاون.",
+      signalExample: "مثال: أستطيع مساعدة منتج محلي في تصوير منتجاته لمتجر إلكتروني.",
+      opportunityTitle: "انشر فرصة",
+      opportunityDescription: "شارك مشروعاً محدداً أو مسار شراكة أو فرصة تطوع.",
+      opportunityExample: "مثال: دور لاستقبال الزوار ليومين مع مواعيد ومهام مؤكدة.",
+    },
+  },
+};
+
+export function getSectionSubmissionCopy(locale: Locale, section: SectionId): SectionSubmissionCopy {
+  return sectionSubmissionCopy[locale][section];
 }

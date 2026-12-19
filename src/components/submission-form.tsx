@@ -36,11 +36,17 @@ export function SubmissionForm({
   locale,
   section,
   mode,
+  heading,
+  intro,
+  example,
 }: {
   configured: boolean;
   locale: Locale;
   section: SectionId;
   mode: "opportunity" | "signal";
+  heading?: string;
+  intro?: string;
+  example?: string;
 }) {
   const copy = getOpportunityCopy(locale);
   const defaults = getSectionSubmissionDefaults(section);
@@ -55,9 +61,9 @@ export function SubmissionForm({
       <div className="submission-heading">
         <p className="eyebrow eyebrow-dark">{copy.submission.eyebrow}</p>
         <h2 className="display-title submission-title" id={`submission-${section}-${mode}`}>
-          {copy.submission.title}
+          {heading ?? copy.submission.title}
         </h2>
-        <p className="submission-description">{copy.submission.description}</p>
+        <p className="submission-description">{intro ?? copy.submission.description}</p>
       </div>
 
       <form action={formAction} className="account-form submission-form">
@@ -131,6 +137,7 @@ export function SubmissionForm({
           </label>
         )}
 
+        {example ? <p className="field-hint submission-example">{example}</p> : null}
         <p className="field-hint">{copy.submission.note}</p>
         {state.error ? (
           <p className="account-error" role="alert">
